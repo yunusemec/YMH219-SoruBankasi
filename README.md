@@ -37,7 +37,7 @@ cd YMH219-SoruBankasi
 dotnet run --project src/SoruBankasi.Arayuz
 ```
 
-Visual Studio'da `SoruBankasi.slnx` açılır, başlangıç projesi olarak `SoruBankasi.Arayuz` seçilir ve F5'e basılır.
+Visual Studio 2026'da `SoruBankasi.slnx` açılır ve F5'e basılır; başlangıç projesi `SoruBankasi.Arayuz` olarak ayarlıdır.
 
 DevExpress paketleri nuget.org'dan kendiliğinden iner. Lisans anahtarı yoksa deneme sürümü olarak çalışır: açılışta deneme penceresi, PDF'lerin üstünde deneme yazısı görünür. Lisans anahtarı repoya konmaz.
 

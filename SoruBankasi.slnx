@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/SoruBankasi.Arayuz/SoruBankasi.Arayuz.csproj" />
+    <Project Path="src/SoruBankasi.Arayuz/SoruBankasi.Arayuz.csproj" DefaultStartup="true" />
     <Project Path="src/SoruBankasi.Is/SoruBankasi.Is.csproj" />
     <Project Path="src/SoruBankasi.Veri/SoruBankasi.Veri.csproj" />
   </Folder>
