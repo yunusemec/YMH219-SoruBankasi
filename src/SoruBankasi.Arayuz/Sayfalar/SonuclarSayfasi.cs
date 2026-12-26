@@ -62,7 +62,7 @@ public partial class SonuclarSayfasi : SayfaTabani
 
         grafik.Titles.Add(new ChartTitle
         {
-            Text = "Konulara göre başarı (%)",
+            Text = "Konulara göre başarı yüzdesi ", // sondaki boşluk son harfin kırpılmasını önler
             DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 10.5F, DevExpress.Drawing.DXFontStyle.Bold),
             TextColor = Yazi,
             Alignment = StringAlignment.Near

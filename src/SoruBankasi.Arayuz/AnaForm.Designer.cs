@@ -38,6 +38,7 @@ namespace SoruBankasi.Arayuz
             menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { ogeSorular, ogeDersler, ogeSinavlar, ogeSonuclar });
             menu.Location = new System.Drawing.Point(0, 0);
             menu.Name = "menu";
+            menu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
             menu.ShowFilterControl = DevExpress.XtraBars.Navigation.ShowFilterControl.Never;
             menu.Size = new System.Drawing.Size(220, 700);
             menu.TabIndex = 0;
