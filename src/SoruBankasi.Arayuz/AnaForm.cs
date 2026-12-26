@@ -23,6 +23,15 @@ public partial class AnaForm : XtraForm
         SayfaAc(ogeSorular);
     }
 
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+
+        // Projeksiyon gibi küçük ekranlarda pencere sığmıyorsa tam ekran açılır
+        Size alan = Screen.FromControl(this).WorkingArea.Size;
+        if (Width > alan.Width || Height > alan.Height) WindowState = FormWindowState.Maximized;
+    }
+
     private void SayfaEkle(AccordionControlElement oge, SayfaTabani sayfa, string simge)
     {
         sayfa.Dock = DockStyle.Fill;
