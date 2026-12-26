@@ -19,7 +19,7 @@ public abstract class SinavRaporu : XtraReport
     protected SinavRaporu(Sinav sinav, string baslik)
     {
         PaperKind = DXPaperKind.A4;
-        Margins = new DXMargins(70, 70, 100, 60);
+        Margins = new DXMargins(70, 70, 100, 50);
         Font = new DXFont("Segoe UI", 10);
 
         UstBilgi = new ReportHeaderBand { HeightF = 70 };

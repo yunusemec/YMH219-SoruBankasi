@@ -50,7 +50,8 @@ public partial class SinavCozForm : XtraForm
 
     private Soru Soru => _sorular[_sira];
 
-    private bool YaziliMi => Soru is BoslukDoldurmaSoru;
+    /// <summary>Seçeneği olmayan soru yazıyla cevaplanır.</summary>
+    private bool YaziliMi => KartSecenegi.Olustur(Soru, null).Count == 0;
 
     protected override void OnLoad(EventArgs e)
     {
@@ -70,7 +71,7 @@ public partial class SinavCozForm : XtraForm
         KagitlariCiz();
 
         if (YaziliMi) txtCevap.Focus(); // tıklamadan yazmaya başlanabilsin
-        else soruKagidi.Focus();
+        else btnIleri.Focus(); // Enter sonraki soruya geçsin
     }
 
     private void KagitlariCiz()

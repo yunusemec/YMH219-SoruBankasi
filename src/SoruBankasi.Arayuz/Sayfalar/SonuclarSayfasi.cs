@@ -82,6 +82,7 @@ public partial class SonuclarSayfasi : SayfaTabani
         etiket.Position = BarSeriesLabelPosition.Top;
         etiket.TextPattern = "{V:0}";
         etiket.TextColor = Tema.Kursun;
+        etiket.EnableAntialiasing = DefaultBoolean.True;
         etiket.DXFont = new DevExpress.Drawing.DXFont("Bahnschrift SemiBold", 10.5F);
         etiket.BackColor = Color.Transparent;
         etiket.Border.Visibility = DefaultBoolean.False;

@@ -89,8 +89,11 @@
 .dolu { background-color: #232838; border: 1px solid #232838; color: #ffffff; }
 .optik-yazi { flex-grow: 1; min-height: 22px; margin-left: 4px; font: 10pt 'Segoe UI Semibold'; color: #232838; border-bottom: 1px solid #7f8fcb; }
 
-/* Okunmuş kağıt: not, öğretmenin kırmızı kalemiyle yuvarlak içinde */
-.kirmizi-kalem { width: 74px; height: 74px; border: 3px solid #c62828; border-radius: 40px; font: 21pt 'Bahnschrift SemiBold'; color: #c62828; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+/* Okunmuş kağıt: not yuvarlak içinde, renginin anlamı etiketlerdeki gibi */
+.not-cemberi { width: 74px; height: 74px; border-radius: 40px; font: 21pt 'Bahnschrift SemiBold'; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.not-Dogru { border: 3px solid #2e9e66; color: #14663f; }
+.not-Yarim { border: 3px solid #d08c00; color: #725000; }
+.not-Yanlis { border: 3px solid #d04545; color: #a02020; }
 .sonuc-ozeti { margin: 16px 0px 14px 0px; }
 .sonuc-ozeti .etiket { margin-right: 8px; }
 .sonuc-sorulari { display: flex; flex-direction: column; border-top: 2px solid #232838; }

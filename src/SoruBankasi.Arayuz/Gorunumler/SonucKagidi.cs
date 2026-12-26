@@ -1,3 +1,4 @@
+using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Gorunumler;
@@ -37,8 +38,9 @@ public class SonucKagidi
     {
         Ogrenci = sonuc.OgrenciAdi;
         Sinav = sonuc.Sinav?.Baslik ?? "";
-        Tarih = $"{sonuc.Tarih:d MMMM yyyy, HH.mm}";
+        Tarih = $"{sonuc.Tarih:d MMMM yyyy, HH:mm}";
         Not = $"{sonuc.Not:0.#}";
+        NotSinifi = $"not-{Tema.NotRengi(sonuc.Not).Sinif}";
         Sorular = sonuc.Cevaplar.Select((cevap, i) => new SonucSorusu(i + 1, cevap)).ToList();
         DogruSayisi = $"{Say(CevapDurumu.Dogru)} doğru";
         YarimSayisi = $"{Say(CevapDurumu.Yarim)} yarım";
@@ -49,6 +51,7 @@ public class SonucKagidi
     public string Sinav { get; }
     public string Tarih { get; }
     public string Not { get; }
+    public string NotSinifi { get; }
     public string DogruSayisi { get; }
     public string YarimSayisi { get; }
     public string YanlisSayisi { get; }
