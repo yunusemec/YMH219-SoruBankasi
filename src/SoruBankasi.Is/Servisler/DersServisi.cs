@@ -74,8 +74,8 @@ public class DersServisi
 
     private static void AyniAdYokMu(string ad, IEnumerable<string> mevcutAdlar, string tur)
     {
-        string aranan = MetinYardimcisi.Sadelestir(ad);
-        if (mevcutAdlar.Any(m => MetinYardimcisi.Sadelestir(m) == aranan))
+        string aranan = MetinYardimcisi.KarsilastirmaBicimi(ad);
+        if (mevcutAdlar.Any(m => MetinYardimcisi.KarsilastirmaBicimi(m) == aranan))
             throw new DogrulamaIstisnasi($"\"{ad.Trim()}\" adında bir {tur} zaten var.");
     }
 }

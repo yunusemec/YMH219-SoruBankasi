@@ -32,7 +32,7 @@ public class BoslukDoldurmaSoru : Soru
     public override string DogruCevap => BeklenenCevap;
 
     public override bool CevapDogruMu(string? cevap)
-        => MetinYardimcisi.CevapBicimi(cevap) == MetinYardimcisi.CevapBicimi(BeklenenCevap);
+        => MetinYardimcisi.KarsilastirmaBicimi(cevap) == MetinYardimcisi.KarsilastirmaBicimi(BeklenenCevap);
 
     public override double Puanla(string? cevap)
     {
@@ -42,8 +42,8 @@ public class BoslukDoldurmaSoru : Soru
 
     private bool TekHarfHatasiMi(string? cevap)
     {
-        string verilen = MetinYardimcisi.CevapBicimi(cevap);
-        string beklenen = MetinYardimcisi.CevapBicimi(BeklenenCevap);
+        string verilen = MetinYardimcisi.KarsilastirmaBicimi(cevap);
+        string beklenen = MetinYardimcisi.KarsilastirmaBicimi(BeklenenCevap);
 
         if (beklenen.Length < YarimPuanIcinEnAzUzunluk || verilen.Length == 0) return false;
         return MetinYardimcisi.DuzenlemeMesafesi(verilen, beklenen) == 1;

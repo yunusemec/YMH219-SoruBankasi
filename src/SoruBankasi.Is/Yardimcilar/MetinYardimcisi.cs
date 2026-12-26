@@ -22,10 +22,10 @@ public static class MetinYardimcisi
     }
 
     /// <summary>
-    /// Öğrenci cevabını karşılaştırmak için. "OVERRIDE" Türkçe kurallarla "overrıde"
-    /// olur; ı ile i aynı sayılmazsa doğru cevap yanlış görünür.
+    /// Elle yazılmış iki metni karşılaştırmak için. "OVERRIDE" Türkçe kurallarla "overrıde"
+    /// olur; ı ile i aynı sayılmazsa "OVERRIDE" ile "override" farklı görünür.
     /// </summary>
-    public static string CevapBicimi(string? metin) => Sadelestir(metin).Replace('ı', 'i');
+    public static string KarsilastirmaBicimi(string? metin) => Sadelestir(metin).Replace('ı', 'i');
 
     /// <summary>
     /// Yapay zeka için metni kabaca köklerine indirir. Türkçe sondan eklemeli olduğundan

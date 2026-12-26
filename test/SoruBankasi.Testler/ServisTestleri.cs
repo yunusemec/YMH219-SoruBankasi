@@ -43,6 +43,10 @@ public class ServisTestleri
         Konu konu = KonuHazirla();
         Assert.Throws<DogrulamaIstisnasi>(() => _dersServisi.DersEkle(" ntp "));
         Assert.Throws<DogrulamaIstisnasi>(() => _dersServisi.KonuEkle(konu.Ders!, "KALITIM"));
+
+        _dersServisi.KonuEkle(konu.Ders!, "LINQ"); // Türkçe küçültmede "lınq" olur
+        Assert.Throws<DogrulamaIstisnasi>(() => _dersServisi.KonuEkle(konu.Ders!, "linq"));
+        Assert.Throws<DogrulamaIstisnasi>(() => _dersServisi.KonuAdiniDegistir(konu, "linq"));
     }
 
     [Fact]
