@@ -16,7 +16,7 @@ public class UygulamaServisleri
     public UygulamaServisleri(Veritabani veritabani)
     {
         IDepo<Soru> sorular = new SoruDeposu(veritabani.BaglamAc);
-        IDepo<Sinav> sinavlar = new Depo<Sinav>(veritabani.BaglamAc);
+        IDepo<Sinav> sinavlar = new SinavDeposu(veritabani.BaglamAc);
 
         Ders = new DersServisi(new Depo<Ders>(veritabani.BaglamAc), new Depo<Konu>(veritabani.BaglamAc), sorular);
         Soru = new SoruServisi(sorular, sinavlar);

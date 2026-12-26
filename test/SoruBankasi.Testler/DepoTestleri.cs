@@ -95,6 +95,29 @@ public class DepoTestleri : IDisposable
     }
 
     [Fact]
+    public void SinavGuncelleme_SorulariYeniler_OlusturmaTarihiniKorur()
+    {
+        Konu konu = _vt.KonuOlustur();
+        foreach (string metin in new[] { "Bir", "İki", "Üç" }) _vt.Sorular.Ekle(CoktanSecmeli(konu, metin));
+        List<Soru> sorular = _vt.Sorular.Listele();
+        var sinav = new Sinav("Eski başlık", 10);
+        sinav.SoruEkle(new[] { sorular[0], sorular[1] });
+        _vt.Sinavlar.Ekle(sinav);
+        DateTime olusturma = _vt.Sinavlar.Listele().Single().OlusturmaTarihi;
+
+        // Birinci soru çıkar, ikinci başa geçer, üçüncü eklenir
+        var yeniHali = new Sinav("Yeni başlık", 45) { Id = sinav.Id };
+        yeniHali.SoruEkle(new[] { sorular[1], sorular[2] });
+        _vt.Sinavlar.Guncelle(yeniHali);
+
+        Sinav okunan = _vt.Sinavlar.Listele().Single();
+        Assert.Equal(("Yeni başlık", 45, olusturma), (okunan.Baslik, okunan.SureDakika, okunan.OlusturmaTarihi));
+        Assert.Equal(new[] { "İki", "Üç" }, okunan.Sorular.OrderBy(s => s.Sira).Select(s => s.Soru!.Metin));
+        using var baglam = _vt.Veritabani.BaglamAc();
+        Assert.Equal((2, 3), (baglam.Set<SinavSorusu>().Count(), baglam.Sorular.Count())); // eski satır kalmadı, soru silinmedi
+    }
+
+    [Fact]
     public void SinavSilinince_SonuclariSilinir_SorularKalir()
     {
         Konu konu = _vt.KonuOlustur();

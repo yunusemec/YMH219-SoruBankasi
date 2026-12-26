@@ -139,6 +139,22 @@ public class ServisTestleri
         => Assert.Throws<DogrulamaIstisnasi>(() => _sinavServisi.Kaydet(new Sinav("Boş", 10)));
 
     [Fact]
+    public void CozulmusSinavDuzenlenemez()
+    {
+        SoruHazirla(KonuHazirla(), 2);
+        var sinav = new Sinav("Deneme", 10);
+        sinav.SoruEkle(_sorular.Listele()[0]);
+        _sinavServisi.Kaydet(sinav);
+
+        sinav.SoruEkle(_sorular.Listele()[1]);
+        _sinavServisi.Kaydet(sinav); // daha çözülmedi, değişebilir
+        Assert.Single(_sinavServisi.Listele()); // ikinci kayıt yeni sınav açmadı
+
+        _sinavServisi.Degerlendir(sinav, "Yunus", new Dictionary<int, string>());
+        Assert.Throws<IsKuraliIstisnasi>(() => _sinavServisi.Kaydet(sinav));
+    }
+
+    [Fact]
     public void Degerlendir_PuanlarToplarVeKonuyaGoreOzetler()
     {
         Konu kalitim = KonuHazirla(), arayuz = KonuHazirla("Arayüz");

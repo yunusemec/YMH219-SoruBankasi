@@ -1,4 +1,5 @@
 using SoruBankasi.Is.Arayuzler;
+using SoruBankasi.Is.Istisnalar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Is.Servisler;
@@ -22,10 +23,26 @@ public class SinavServisi
 
     public List<SinavSonucu> SonuclariListele() => _sonuclar.Listele().OrderByDescending(s => s.Tarih).ToList();
 
+    /// <summary>Yeni sınavı ekler, var olanı günceller.</summary>
     public void Kaydet(Sinav sinav)
     {
         sinav.Dogrula();
-        _sinavlar.Ekle(sinav);
+
+        if (sinav.Id == 0)
+        {
+            _sinavlar.Ekle(sinav);
+            return;
+        }
+        DuzenlemeyiDenetle(sinav);
+        _sinavlar.Guncelle(sinav);
+    }
+
+    /// <summary>Çözülmüş sınavın soruları değişirse eski notların karşılığı kalmaz, o yüzden düzenlenemez.</summary>
+    public void DuzenlemeyiDenetle(Sinav sinav)
+    {
+        int sonucSayisi = SonucSayisi(sinav);
+        if (sonucSayisi > 0)
+            throw new IsKuraliIstisnasi($"\"{sinav.Baslik}\" sınavının {sonucSayisi} sonucu var. Çözülmüş sınav düzenlenemez.");
     }
 
     /// <summary>Sınavı siler; o sınava ait sonuçlar da silinir.</summary>

@@ -52,6 +52,8 @@ public class Sinav : Varlik
         foreach (Soru soru in sorular) SoruEkle(soru);
     }
 
+    public void SorulariTemizle() => _sorular.Clear();
+
     public void Dogrula()
     {
         if (_sorular.Count == 0)

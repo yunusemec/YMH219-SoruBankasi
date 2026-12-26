@@ -21,7 +21,7 @@ public sealed class TestVeritabani : IDisposable
     public Depo<Ders> Dersler => new(Veritabani.BaglamAc);
     public Depo<Konu> Konular => new(Veritabani.BaglamAc);
     public SoruDeposu Sorular => new(Veritabani.BaglamAc);
-    public Depo<Sinav> Sinavlar => new(Veritabani.BaglamAc);
+    public SinavDeposu Sinavlar => new(Veritabani.BaglamAc);
     public Depo<SinavSonucu> Sonuclar => new(Veritabani.BaglamAc);
 
     public Konu KonuOlustur(string dersAdi = "NTP", string konuAdi = "Kalıtım")
