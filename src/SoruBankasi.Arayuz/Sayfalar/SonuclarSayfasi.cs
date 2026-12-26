@@ -13,9 +13,9 @@ public partial class SonuclarSayfasi : SayfaTabani
 {
     private static readonly Color Yazi = Color.FromArgb(25, 25, 25);
     private static readonly Color CubukRengi = Color.FromArgb(37, 125, 224);
-    private static readonly Color TamPuan = Color.FromArgb(214, 240, 220);
-    private static readonly Color YarimPuan = Color.FromArgb(255, 238, 196);
-    private static readonly Color SifirPuan = Color.FromArgb(250, 218, 218);
+    private static readonly Color TamPuanRengi = Color.FromArgb(214, 240, 220);
+    private static readonly Color YarimPuanRengi = Color.FromArgb(255, 238, 196);
+    private static readonly Color SifirPuanRengi = Color.FromArgb(250, 218, 218);
 
     public SonuclarSayfasi(UygulamaServisleri servisler) : base(servisler)
     {
@@ -49,8 +49,8 @@ public partial class SonuclarSayfasi : SayfaTabani
         if (e.Column != colAlinan || viewCevaplar.GetRow(e.RowHandle) is not VerilenCevap cevap) return;
 
         e.Appearance.ForeColor = Yazi;
-        if (cevap.AlinanPuan == 0) e.Appearance.BackColor = SifirPuan;
-        else e.Appearance.BackColor = cevap.AlinanPuan < cevap.Soru!.Puan ? YarimPuan : TamPuan;
+        if (cevap.AlinanPuan == 0) e.Appearance.BackColor = SifirPuanRengi;
+        else e.Appearance.BackColor = cevap.AlinanPuan < cevap.TamPuan ? YarimPuanRengi : TamPuanRengi;
     }
 
     /// <summary>Yatay çubuk grafik; en çok zorlanılan konu en üstte.</summary>

@@ -162,6 +162,24 @@ public class ServisTestleri
     }
 
     [Fact]
+    public void SorununPuaniSonradanDegisirseEskiSonucDegismez()
+    {
+        _soruServisi.Kaydet(new DogruYanlisSoru("Soru", KonuHazirla(), true, puan: 10));
+        var sinav = new Sinav("Deneme", 10);
+        sinav.SoruEkle(_sorular.Listele());
+        _sinavServisi.Kaydet(sinav);
+
+        Soru soru = _sorular.Listele()[0];
+        _sinavServisi.Degerlendir(sinav, "Yunus", new Dictionary<int, string> { [soru.Id] = "Doğru" });
+        soru.Puan = 5;
+        _soruServisi.Kaydet(soru);
+
+        List<SinavSonucu> sonuclar = _sinavServisi.SonuclariListele();
+        Assert.Equal((10.0, 100.0), (sonuclar[0].AlinanPuan, sonuclar[0].Not));
+        Assert.Equal(100, SinavServisi.KonuBasarilari(sonuclar)[0].Yuzde);
+    }
+
+    [Fact]
     public void AyniSoruSinavaIkiKezEklenemez()
     {
         SoruHazirla(KonuHazirla(), 1);

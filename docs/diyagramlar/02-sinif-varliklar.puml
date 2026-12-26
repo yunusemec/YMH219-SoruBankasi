@@ -70,6 +70,7 @@ class SinavSonucu {
 }
 class VerilenCevap {
   + Cevap : string
+  + TamPuan : int
   + AlinanPuan : double
 }
 enum Zorluk {

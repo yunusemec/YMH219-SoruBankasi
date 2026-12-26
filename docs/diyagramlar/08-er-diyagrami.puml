@@ -65,6 +65,7 @@ entity VerilenCevaplar {
   * SinavSonucuId : INTEGER <<FK>>
   * SoruId : INTEGER <<FK>>
   * Cevap : TEXT
+  * TamPuan : INTEGER
   * AlinanPuan : REAL
 }
 

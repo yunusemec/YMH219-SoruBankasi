@@ -10,6 +10,7 @@ public class VerilenCevap : Varlik
         Soru = soru;
         SoruId = soru.Id;
         Cevap = cevap?.Trim() ?? "";
+        TamPuan = soru.Puan;
         AlinanPuan = alinanPuan;
     }
 
@@ -26,5 +27,7 @@ public class VerilenCevap : Varlik
     /// </summary>
     public string? DogruCevap => Soru?.DogruCevap;
 
+    /// <summary>Sorunun sınav anındaki puanı. Soru sonradan değişse de eski sonuç aynı kalır.</summary>
+    public int TamPuan { get; private set; }
     public double AlinanPuan { get; private set; }
 }

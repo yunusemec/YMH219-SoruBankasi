@@ -60,11 +60,10 @@ public class SinavServisi
 
         foreach (VerilenCevap cevap in sonuclar.SelectMany(s => s.Cevaplar))
         {
-            if (cevap.Soru is null) continue;
-            string konu = cevap.Soru.Konu?.Ad ?? "Konusuz";
+            string konu = cevap.Soru?.Konu?.Ad ?? "Konusuz";
 
             toplamlar.TryGetValue(konu, out var t);
-            toplamlar[konu] = (t.Alinan + cevap.AlinanPuan, t.Tam + cevap.Soru.Puan, t.Adet + 1);
+            toplamlar[konu] = (t.Alinan + cevap.AlinanPuan, t.Tam + cevap.TamPuan, t.Adet + 1);
         }
 
         return toplamlar

@@ -110,7 +110,8 @@ public class DepoTestleri : IDisposable
 
         SinavSonucu okunan = _vt.Sonuclar.Listele().Single();
         Assert.Equal(("Ayşe", "Deneme", 15.0, 100.0), (okunan.OgrenciAdi, okunan.Sinav!.Baslik, okunan.AlinanPuan, okunan.Not));
-        Assert.Equal("B) iki", okunan.Cevaplar.Single().Cevap);
+        VerilenCevap cevap = okunan.Cevaplar.Single();
+        Assert.Equal(("B) iki", 15, 15.0), (cevap.Cevap, cevap.TamPuan, cevap.AlinanPuan));
 
         _vt.Sinavlar.Sil(kayitli.Id);
 
