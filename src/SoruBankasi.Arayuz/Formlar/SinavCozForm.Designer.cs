@@ -220,6 +220,7 @@ namespace SoruBankasi.Arayuz.Formlar
             txtCevap.Size = new System.Drawing.Size(460, 40);
             txtCevap.TabIndex = 1;
             txtCevap.EditValueChanged += txtCevap_EditValueChanged;
+            txtCevap.KeyDown += txtCevap_KeyDown;
             // 
             // zamanlayici
             // 

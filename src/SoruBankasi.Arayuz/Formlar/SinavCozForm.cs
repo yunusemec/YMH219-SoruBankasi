@@ -120,14 +120,21 @@ public partial class SinavCozForm : XtraForm
     /// <summary>Klavye: A, B, C... (doğru yanlışta D ve Y) şıkkı işaretler, sağ ve sol ok soru değiştirir.</summary>
     protected override bool ProcessCmdKey(ref Message msg, Keys tus)
     {
-        // Yazılı soruda harfler cevap kutusuna aittir; kutuda yazı varsa oklar da imleci gezdirir
-        bool okMu = tus is Keys.Left or Keys.Right;
-        if (YaziliMi && (!okMu || txtCevap.Text != "")) return base.ProcessCmdKey(ref msg, tus);
+        if (YaziliMi) return base.ProcessCmdKey(ref msg, tus); // yazılı soruda tuşlar cevap kutusuna aittir
+        return Isaretle(_sira, tus.ToString()) || OklaGec(tus) || base.ProcessCmdKey(ref msg, tus);
+    }
 
-        if (Isaretle(_sira, tus.ToString())) return true;
+    /// <summary>Cevap kutusu boşken oklar yine soru değiştirir, kutuda yazı varsa imleci gezdirir.</summary>
+    private void txtCevap_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (txtCevap.Text == "") e.Handled = OklaGec(e.KeyCode);
+    }
+
+    private bool OklaGec(Keys tus)
+    {
         if (tus == Keys.Right && btnIleri.Enabled) SoruyaGec(_sira + 1);
         else if (tus == Keys.Left && btnGeri.Enabled) SoruyaGec(_sira - 1);
-        else return base.ProcessCmdKey(ref msg, tus);
+        else return false;
         return true;
     }
 
