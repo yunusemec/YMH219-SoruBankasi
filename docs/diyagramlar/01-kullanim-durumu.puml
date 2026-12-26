@@ -1,0 +1,38 @@
+@startuml 01-kullanim-durumu
+!include stil.iuml
+left to right direction
+skinparam usecase {
+  BackgroundColor #E3EEFA
+  BorderColor #2F6DB5
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #2F6DB5
+}
+
+actor "Öğretmen" as Ogretmen
+actor "Öğrenci" as Ogrenci
+
+rectangle "Soru Bankası uygulaması" {
+  usecase "Ders ve konu yönetme" as Ders
+  usecase "Soru ekleme, düzenleme,\nsilme, arama" as Soru
+  usecase "Yapay zekadan\nkonu önerisi alma" as Oneri
+  usecase "Sınav hazırlama" as Hazirla
+  usecase "Rastgele soru seçme" as Rastgele
+  usecase "Sınav kağıdını ve cevap\nanahtarını PDF alma" as Pdf
+  usecase "Sonuçları ve konu\nbaşarısını inceleme" as Sonuc
+  usecase "Süreli sınav çözme" as Coz
+  usecase "Cevapları puanlama\nve kaydetme" as Puanla
+}
+
+Ogretmen --> Ders
+Ogretmen --> Soru
+Ogretmen --> Hazirla
+Ogretmen --> Pdf
+Ogretmen --> Sonuc
+Ogrenci --> Coz
+
+Soru <.. Oneri : <<extend>>
+Hazirla <.. Rastgele : <<extend>>
+Coz ..> Puanla : <<include>>
+@enduml

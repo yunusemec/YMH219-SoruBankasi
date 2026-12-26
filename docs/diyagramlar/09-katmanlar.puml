@@ -1,0 +1,17 @@
+@startuml 09-katmanlar
+!include stil.iuml
+skinparam nodesep 60
+skinparam ranksep 45
+skinparam rectangle {
+  BackgroundColor #E3EEFA
+  BorderColor #2F6DB5
+}
+rectangle "**SoruBankasi.Arayuz**\nDevExpress formları, PDF raporları" as A
+rectangle "**SoruBankasi.Veri**\nEF Core, depolar, örnek sorular" as V
+rectangle "**SoruBankasi.Is**\nVarlıklar, kurallar, servisler, yapay zeka" as I
+database "SQLite\nsorubankasi.db" as DB
+A --> V : açılışta depoları kurar
+A --> I : servisleri kullanır
+V --> I : IDepo<T> arayüzünü uygular
+V --> DB
+@enduml

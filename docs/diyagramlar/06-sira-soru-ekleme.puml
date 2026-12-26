@@ -1,0 +1,51 @@
+@startuml 06-sira-soru-ekleme
+!include stil.iuml
+skinparam sequence {
+  ParticipantBackgroundColor #E3EEFA
+  ParticipantBorderColor #2F6DB5
+  LifeLineBorderColor #9AA8B8
+  LifeLineBackgroundColor #E3EEFA
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #2F6DB5
+  GroupBackgroundColor #F1F4F8
+  GroupBorderColor #9AA8B8
+}
+actor "Öğretmen" as O
+participant "SoruDuzenleForm" as F
+participant "KonuTahminci" as T
+participant "SoruServisi" as S
+participant "soru : Soru" as Q
+participant "SoruDeposu" as D
+database "SQLite" as DB
+
+O -> F : soru metnini yazar
+O -> F : "Konuyu öner"
+F -> S ++ : Listele()
+S -> D ++ : Listele()
+D -> DB : SELECT
+DB --> D
+D --> S -- : sorular
+S --> F -- : sorular
+F -> T : Egit(sorular)
+F -> T ++ : TahminEt(metin)
+T --> F -- : en olası 3 konu
+F --> O : öneriler, ilki seçili
+
+O -> F : cevabı girer, "Kaydet"
+create Q
+F -> Q : FormdanOku()
+F -> S ++ : Kaydet(soru)
+S -> Q ++ : Dogrula()
+alt kurala uymuyor
+  Q --> S : DogrulamaIstisnasi
+  S --> F : istisna yukarı çıkar
+  F --> O : uyarı mesajı, form açık kalır
+else kurala uyuyor
+  Q --> S --
+  S -> D ++ : Ekle(soru)
+  D -> DB : INSERT
+  D --> S --
+  S --> F --
+  F --> O : form kapanır, liste yenilenir
+end
+@enduml

@@ -1,0 +1,21 @@
+@startuml 07-etkilesim-puanlama
+!include stil.iuml
+skinparam nodesep 90
+skinparam ranksep 55
+skinparam rectangle {
+  BackgroundColor #E3EEFA
+  BorderColor #2F6DB5
+}
+rectangle ":SinavCozForm" as F
+rectangle ":SinavServisi" as S
+rectangle "sonuc : SinavSonucu" as R
+rectangle ":Depo<SinavSonucu>" as D
+rectangle "soru : Soru" as Q
+rectangle "cevap : VerilenCevap" as C
+
+F --> S : 1: Degerlendir(sinav, ad, cevaplar)
+S --> R : 1.1: <<create>>\n1.2 *[her soru]: CevapEkle(soru, cevap)
+S --> D : 1.3: Ekle(sonuc)
+R --> Q : 1.2.1: puan = Puanla(cevap)
+R --> C : 1.2.2: <<create>> (soru, cevap, puan)
+@enduml

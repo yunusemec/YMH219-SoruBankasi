@@ -1,0 +1,34 @@
+@startuml 05-etkinlik-sinav-cozme
+!include stil.iuml
+skinparam activity {
+  BackgroundColor #E3EEFA
+  BorderColor #2F6DB5
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #2F6DB5
+}
+start
+:Listeden sınav seçilir, "Sınavı çöz" denir;
+:Öğrencinin adı yazılır;
+if (Ad boş mu?) then (evet)
+  :Uyarı gösterilir;
+  stop
+else (hayır)
+endif
+:Süre başlar, ilk soru gösterilir;
+repeat
+  :Soru cevaplanır ya da boş geçilir;
+  if (Süre doldu mu?) then (evet)
+    break
+  else (hayır)
+  endif
+  if ("Sınavı bitir" denildi mi?) then (evet)
+    :Boş soru sayısı gösterilip onay istenir;
+  else (hayır)
+    :Önceki ya da sonraki soruya geçilir;
+  endif
+repeat while (Bitirme onaylandı mı?) is (hayır) not (evet)
+:Her soru kendi türünün Puanla metoduyla puanlanır;
+:Sonuç ve cevaplar veritabanına kaydedilir;
+:Puan ve 100 üzerinden not gösterilir;
+stop
+@enduml

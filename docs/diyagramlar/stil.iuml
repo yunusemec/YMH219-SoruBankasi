@@ -1,0 +1,25 @@
+' Bütün diyagramların ortak görünümü
+skinparam defaultFontName Inter
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #44546A
+skinparam ArrowFontColor #44546A
+skinparam ArrowFontSize 12
+skinparam RoundCorner 6
+skinparam class {
+  BackgroundColor #FFFFFF
+  HeaderBackgroundColor #E3EEFA
+  BorderColor #2F6DB5
+  FontStyle bold
+  AttributeFontSize 12
+}
+skinparam package {
+  BackgroundColor #F7F9FC
+  BorderColor #B8C4D3
+  FontColor #44546A
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #D9B84A
+}

@@ -1,0 +1,104 @@
+@startuml 02-sinif-varliklar
+!include stil.iuml
+set separator none
+hide empty members
+skinparam groupInheritance 3
+skinparam nodesep 45
+skinparam ranksep 45
+
+abstract class Varlik {
+  + Id : int
+}
+class Ders {
+  + Ad : string
+  + Konular : IReadOnlyList<Konu>
+  + KonuEkle(konuAdi) : Konu
+}
+class Konu {
+  + Ad : string
+  + DersId : int
+}
+abstract class Soru {
+  + Metin : string
+  + Puan : int
+  + Zorluk : Zorluk
+  + {abstract} TurAdi : string
+  + {abstract} DogruCevap : string
+  + KonuDegistir(konu)
+  + {abstract} CevapDogruMu(cevap) : bool
+  + Puanla(cevap) : double <<virtual>>
+  + Dogrula() <<virtual>>
+}
+class CoktanSecmeliSoru {
+  - _secenekler : List<Secenek>
+  + SecenekEkle(metin, dogruMu)
+  + CevapDogruMu(cevap) <<override>>
+  + Dogrula() <<override>>
+}
+class DogruYanlisSoru {
+  + IfadeDogruMu : bool
+  + CevapDogruMu(cevap) <<override>>
+}
+class BoslukDoldurmaSoru {
+  + BeklenenCevap : string
+  + CevapDogruMu(cevap) <<override>>
+  + Puanla(cevap) <<override>>
+  + Dogrula() <<override>>
+}
+class Secenek {
+  + Metin : string
+  + DogruMu : bool
+  + Harf : char
+}
+class Sinav {
+  + Baslik : string
+  + SureDakika : int
+  + ToplamPuan : int
+  + SoruEkle(soru)
+  + SoruEkle(sorular)
+  + Dogrula()
+}
+class SinavSorusu {
+  + Sira : int
+}
+class SinavSonucu {
+  + OgrenciAdi : string
+  + Tarih : DateTime
+  + AlinanPuan : double
+  + Not : double
+  + CevapEkle(soru, cevap)
+}
+class VerilenCevap {
+  + Cevap : string
+  + AlinanPuan : double
+}
+enum Zorluk {
+  Kolay
+  Orta
+  Zor
+}
+
+Varlik <|-- Ders
+Varlik <|-- Soru
+Varlik <|-- Sinav
+Varlik <|-- SinavSonucu
+Soru <|-- CoktanSecmeliSoru
+Soru <|-- DogruYanlisSoru
+Soru <|-- BoslukDoldurmaSoru
+
+Ders "1" *-- "0..*" Konu
+Konu "1" <-- "0..*" Soru
+Soru --> Zorluk
+CoktanSecmeliSoru "1" *-- "2..5" Secenek
+Sinav "1" *-- "1..*" SinavSorusu
+SinavSorusu "0..*" --> "1" Soru
+SinavSonucu "1" *-- "0..*" VerilenCevap
+SinavSonucu "0..*" --> "1" Sinav
+VerilenCevap "0..*" --> "1" Soru
+
+note as N
+  Konu, Secenek, SinavSorusu ve
+  VerilenCevap da Varlik'tan türer;
+  çizgileri sadelik için çizilmedi.
+end note
+@enduml

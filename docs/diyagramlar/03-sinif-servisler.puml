@@ -1,0 +1,66 @@
+@startuml 03-sinif-servisler
+!include stil.iuml
+set separator none
+hide empty members
+skinparam nodesep 30
+skinparam ranksep 45
+
+package "SoruBankasi.Is (iş katmanı)" {
+  class DersServisi {
+    + DersEkle(ad)
+    + KonuEkle(ders, ad)
+    + KonuSil(konu)
+  }
+  class SoruServisi {
+    + Kaydet(soru)
+    + Sil(soru)
+    + RastgeleSec(konular, adet, zorluk)
+  }
+  class SinavServisi {
+    + Kaydet(sinav)
+    + Degerlendir(sinav, ad, cevaplar)
+    + KonuBasarilari(sonuclar)
+  }
+  interface "IDepo<T>" as IDepo {
+    + Listele() : List<T>
+    + Bul(id) : T
+    + Ekle(varlik)
+    + Guncelle(varlik)
+    + Sil(id)
+  }
+  interface IKonuTahminci {
+    + Egit(sorular)
+    + TahminEt(metin, adet)
+  }
+  class "KonuTahminci (ML.NET)" as KonuTahminci {
+    - _ml : MLContext
+    - HatOlustur()
+  }
+}
+
+package "SoruBankasi.Veri (veri katmanı)" {
+  class "Depo<T>" as Depo {
+    + Guncelle(varlik) <<virtual>>
+  }
+  class SoruDeposu {
+    + Guncelle(soru) <<override>>
+  }
+  class SoruBankasiContext {
+    # OnModelCreating(model) <<override>>
+  }
+  class Veritabani {
+    + BaglamAc()
+    + Hazirla(ornekVeriEkle)
+  }
+}
+
+DersServisi --> IDepo
+SoruServisi --> IDepo
+SinavServisi --> IDepo
+IKonuTahminci <|.. KonuTahminci
+IDepo <|.. Depo
+Depo <|-- SoruDeposu
+Depo ..> SoruBankasiContext
+Veritabani ..> SoruBankasiContext
+SinavServisi -[hidden]right- IKonuTahminci
+@enduml

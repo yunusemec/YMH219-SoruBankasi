@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 422" width="762" height="422" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2933">
+<rect width="762" height="422" fill="#FFFFFF"/>
+<text x="510.0" y="20" text-anchor="middle" font-weight="600">Aralık 2026</text>
+<rect x="270" y="30" width="96" height="380" fill="#F3F6FA"/>
+<text x="318.0" y="47" text-anchor="middle" fill="#44546A">26 Cmt</text>
+<rect x="366" y="30" width="96" height="380" fill="#F3F6FA"/>
+<text x="414.0" y="47" text-anchor="middle" fill="#44546A">27 Paz</text>
+<text x="510.0" y="47" text-anchor="middle" fill="#44546A">28 Pzt</text>
+<text x="606.0" y="47" text-anchor="middle" fill="#44546A">29 Sal</text>
+<text x="702.0" y="47" text-anchor="middle" fill="#44546A">30 Çar</text>
+<line x1="270" y1="30" x2="270" y2="410" stroke="#D5DCE6"/>
+<line x1="366" y1="30" x2="366" y2="410" stroke="#D5DCE6"/>
+<line x1="462" y1="30" x2="462" y2="410" stroke="#D5DCE6"/>
+<line x1="558" y1="30" x2="558" y2="410" stroke="#D5DCE6"/>
+<line x1="654" y1="30" x2="654" y2="410" stroke="#D5DCE6"/>
+<line x1="750" y1="30" x2="750" y2="410" stroke="#D5DCE6"/>
+<line x1="8" y1="58" x2="750" y2="58" stroke="#E6EBF2"/>
+<line x1="8" y1="90" x2="750" y2="90" stroke="#E6EBF2"/>
+<line x1="8" y1="122" x2="750" y2="122" stroke="#E6EBF2"/>
+<line x1="8" y1="154" x2="750" y2="154" stroke="#E6EBF2"/>
+<line x1="8" y1="186" x2="750" y2="186" stroke="#E6EBF2"/>
+<line x1="8" y1="218" x2="750" y2="218" stroke="#E6EBF2"/>
+<line x1="8" y1="250" x2="750" y2="250" stroke="#E6EBF2"/>
+<line x1="8" y1="282" x2="750" y2="282" stroke="#E6EBF2"/>
+<line x1="8" y1="314" x2="750" y2="314" stroke="#E6EBF2"/>
+<line x1="8" y1="346" x2="750" y2="346" stroke="#E6EBF2"/>
+<line x1="8" y1="378" x2="750" y2="378" stroke="#E6EBF2"/>
+<line x1="8" y1="410" x2="750" y2="410" stroke="#E6EBF2"/>
+<text x="12" y="79">Gereksinim analizi ve konu seçimi</text>
+<rect x="275" y="66" width="86" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="111">Sınıf tasarımı ve iş kuralları</text>
+<rect x="275" y="98" width="86" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="143">Veritabanı ve örnek sorular</text>
+<rect x="275" y="130" width="86" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="175">Yapay zeka: konu önerisi</text>
+<rect x="275" y="162" width="86" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="207">DevExpress formları</text>
+<rect x="275" y="194" width="182" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="239">PDF raporları</text>
+<rect x="275" y="226" width="86" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="271">Setup dosyası ve kurulum denemesi</text>
+<rect x="275" y="258" width="182" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="303">README ve yazılı rapor</text>
+<rect x="371" y="290" width="182" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="335">Deneme ve düzeltmeler</text>
+<rect x="371" y="322" width="278" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="367">Demo provası</text>
+<rect x="467" y="354" width="182" height="16" rx="4" fill="#2F6DB5"/>
+<text x="12" y="399">Sunum</text>
+<path d="M702.0 385.0 L711.0 394.0 L702.0 403.0 L693.0 394.0 Z" fill="#C2571A"/>
+</svg>

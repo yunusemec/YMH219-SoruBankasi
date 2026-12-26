@@ -1,0 +1,79 @@
+@startuml 08-er-diyagrami
+!include stil.iuml
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 60
+
+entity Dersler {
+  * Id : INTEGER <<PK>>
+  --
+  * Ad : TEXT <<UNIQUE>>
+}
+entity Konular {
+  * Id : INTEGER <<PK>>
+  --
+  * DersId : INTEGER <<FK>>
+  * Ad : TEXT
+}
+entity Sorular {
+  * Id : INTEGER <<PK>>
+  --
+  * KonuId : INTEGER <<FK>>
+  * Tur : TEXT
+  * Metin : TEXT
+  * Puan : INTEGER
+  * Zorluk : INTEGER
+  BeklenenCevap : TEXT
+  IfadeDogruMu : INTEGER
+}
+entity Secenekler {
+  * Id : INTEGER <<PK>>
+  --
+  * SoruId : INTEGER <<FK>>
+  * Metin : TEXT
+  * DogruMu : INTEGER
+  * Sira : INTEGER
+}
+entity Sinavlar {
+  * Id : INTEGER <<PK>>
+  --
+  * Baslik : TEXT
+  * SureDakika : INTEGER
+  * OlusturmaTarihi : TEXT
+}
+entity SinavSorulari {
+  * Id : INTEGER <<PK>>
+  --
+  * SinavId : INTEGER <<FK>>
+  * SoruId : INTEGER <<FK>>
+  * Sira : INTEGER
+}
+entity SinavSonuclari {
+  * Id : INTEGER <<PK>>
+  --
+  * SinavId : INTEGER <<FK>>
+  * OgrenciAdi : TEXT
+  * Tarih : TEXT
+  * ToplamPuan : INTEGER
+  * AlinanPuan : REAL
+}
+entity VerilenCevaplar {
+  * Id : INTEGER <<PK>>
+  --
+  * SinavSonucuId : INTEGER <<FK>>
+  * SoruId : INTEGER <<FK>>
+  * Cevap : TEXT
+  * AlinanPuan : REAL
+}
+
+Dersler ||--o{ Konular
+Konular ||--o{ Sorular
+Sorular ||--o{ Secenekler
+Sinavlar ||--|{ SinavSorulari
+Sorular ||--o{ SinavSorulari
+Sinavlar ||--o{ SinavSonuclari
+SinavSonuclari ||--o{ VerilenCevaplar
+Sorular ||--o{ VerilenCevaplar
+@enduml
