@@ -25,5 +25,7 @@ public class Konu : Varlik
     public int DersId { get; set; }
     public Ders? Ders { get; set; }
 
+    public string DersAdi => Ders?.Ad ?? "";
+
     public override string ToString() => Ad;
 }

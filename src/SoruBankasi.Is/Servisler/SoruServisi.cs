@@ -18,7 +18,7 @@ public class SoruServisi
         _rastgele = rastgele ?? new Random();
     }
 
-    public List<Soru> Listele() => _sorular.Listele();
+    public List<Soru> Listele() => _sorular.Listele().OrderBy(s => s.KonuId).ThenBy(s => s.Id).ToList();
 
     /// <summary>Yeni soruyu ekler, var olanı günceller. Kurala uymayan soru kaydedilmez.</summary>
     public void Kaydet(Soru soru)
