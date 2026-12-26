@@ -2,7 +2,7 @@
 !include stil.iuml
 set separator none
 hide empty members
-skinparam nodesep 30
+skinparam nodesep 22
 skinparam ranksep 45
 
 package "SoruBankasi.Arayuz (DevExpress WinForms)" {
@@ -12,16 +12,28 @@ package "SoruBankasi.Arayuz (DevExpress WinForms)" {
   }
   class "SayfaTabani : XtraUserControl" as SayfaTabani {
     # Servisler : UygulamaServisleri
-    + Baslik : string <<virtual>>
     + Yenile() <<virtual>>
+    # {static} SatiriSec(tablo, id)
+  }
+  class AnaSayfa {
+    + SoruTiklandi <<event>>
+    + SinavTiklandi <<event>>
+    + SonucTiklandi <<event>>
   }
   class SorularSayfasi
   class DerslerSayfasi
-  class SinavlarSayfasi
+  class SinavlarSayfasi {
+    + SinavCozuldu <<event>>
+  }
   class SonuclarSayfasi
   class SoruDuzenleForm
   class SinavOlusturForm
-  class SinavCozForm
+  class SinavCozForm {
+    + Sonuc : SinavSonucu
+  }
+  class SoruKarti
+  class SinavKagidi
+  class SonucKagidi
   abstract class "SinavRaporu : XtraReport" as SinavRaporu {
     # UstBilgi : ReportHeaderBand
   }
@@ -29,15 +41,19 @@ package "SoruBankasi.Arayuz (DevExpress WinForms)" {
   class CevapAnahtariRaporu
 }
 
-AnaForm o-- "4" SayfaTabani
+AnaForm o-- "5" SayfaTabani
+SayfaTabani <|-- AnaSayfa
 SayfaTabani <|-- SorularSayfasi
 SayfaTabani <|-- DerslerSayfasi
 SayfaTabani <|-- SinavlarSayfasi
 SayfaTabani <|-- SonuclarSayfasi
 SorularSayfasi ..> SoruDuzenleForm : açar
+SorularSayfasi ..> SoruKarti : gösterir
 SinavlarSayfasi ..> SinavOlusturForm : açar
 SinavlarSayfasi ..> SinavCozForm : açar
+SinavlarSayfasi ..> SinavKagidi : gösterir
 SinavlarSayfasi ..> SinavRaporu : PDF üretir
+SonuclarSayfasi ..> SonucKagidi : gösterir
 SinavRaporu <|-- SinavKagidiRaporu
 SinavRaporu <|-- CevapAnahtariRaporu
 @enduml

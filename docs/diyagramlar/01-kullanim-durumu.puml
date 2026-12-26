@@ -17,7 +17,7 @@ rectangle "Soru Bankası uygulaması" {
   usecase "Ders ve konu yönetme" as Ders
   usecase "Soru ekleme, düzenleme,\nsilme, arama" as Soru
   usecase "Yapay zekadan\nkonu önerisi alma" as Oneri
-  usecase "Sınav hazırlama" as Hazirla
+  usecase "Sınav hazırlama,\ndüzenleme, silme" as Hazirla
   usecase "Rastgele soru seçme" as Rastgele
   usecase "Sınav kağıdını ve cevap\nanahtarını PDF alma" as Pdf
   usecase "Sonuçları ve konu\nbaşarısını inceleme" as Sonuc

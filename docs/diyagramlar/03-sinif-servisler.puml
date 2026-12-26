@@ -18,6 +18,7 @@ package "SoruBankasi.Is (iş katmanı)" {
   }
   class SinavServisi {
     + Kaydet(sinav)
+    + DuzenlemeyiDenetle(sinav)
     + Degerlendir(sinav, ad, cevaplar)
     + KonuBasarilari(sonuclar)
   }
@@ -45,6 +46,9 @@ package "SoruBankasi.Veri (veri katmanı)" {
   class SoruDeposu {
     + Guncelle(soru) <<override>>
   }
+  class SinavDeposu {
+    + Guncelle(sinav) <<override>>
+  }
   class SoruBankasiContext {
     # OnModelCreating(model) <<override>>
   }
@@ -60,6 +64,7 @@ SinavServisi --> IDepo
 IKonuTahminci <|.. KonuTahminci
 IDepo <|.. Depo
 Depo <|-- SoruDeposu
+Depo <|-- SinavDeposu
 Depo ..> SoruBankasiContext
 Veritabani ..> SoruBankasiContext
 SinavServisi -[hidden]right- IKonuTahminci

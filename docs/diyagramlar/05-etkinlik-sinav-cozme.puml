@@ -29,6 +29,6 @@ repeat
 repeat while (Bitirme onaylandı mı?) is (hayır) not (evet)
 :Her soru kendi türünün Puanla metoduyla puanlanır;
 :Sonuç ve cevaplar veritabanına kaydedilir;
-:Puan ve 100 üzerinden not gösterilir;
+:Sonuçlar sayfası açılır, not ve cevaplar gösterilir;
 stop
 @enduml
