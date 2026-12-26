@@ -18,6 +18,7 @@ public partial class AnaForm : XtraForm
         SayfaEkle(ogeSorular, new SorularSayfasi(servisler), "soru");
         SayfaEkle(ogeDersler, new DerslerSayfasi(servisler), "ders");
         SayfaEkle(ogeSinavlar, new SinavlarSayfasi(servisler), "sinav");
+        SayfaEkle(ogeSonuclar, new SonuclarSayfasi(servisler), "sonuc");
 
         SayfaAc(ogeSorular);
     }

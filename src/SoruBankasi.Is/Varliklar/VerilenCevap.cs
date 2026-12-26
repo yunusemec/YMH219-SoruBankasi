@@ -17,5 +17,14 @@ public class VerilenCevap : Varlik
     public int SoruId { get; set; }
     public Soru? Soru { get; set; }
     public string Cevap { get; private set; } = "";
+
+    public string CevapMetni => Cevap == "" ? "(boş)" : Cevap;
+
+    /// <summary>
+    /// Tablo buraya bağlanır. "Soru.DogruCevap" yoluna bağlanırsa DevExpress ilk satırın
+    /// tipindeki property'yi bütün satırlarda kullanır, farklı soru türünde hata verir.
+    /// </summary>
+    public string? DogruCevap => Soru?.DogruCevap;
+
     public double AlinanPuan { get; private set; }
 }
