@@ -52,10 +52,13 @@
 .nokta:hover { background-color: #232838; }
 .harita-sayisi { width: 34px; font: 12pt 'Bahnschrift SemiBold'; color: #1b3ab0; text-align: right; flex-shrink: 0; }
 .yan-sutun { width: 300px; margin-left: 18px; display: flex; flex-direction: column; flex-shrink: 0; }
-.yan-kagit { margin-top: 18px; }
+.yan-kagit { padding: 22px 14px 14px 14px; }
+.yan-baslik { margin-left: 10px; }
+.yan-bosluk { height: 18px; }
 .liste { display: flex; flex-direction: column; margin-top: 8px; }
-.liste-satiri { display: flex; flex-direction: row; align-items: center; padding: 10px 0px; border-top: 1px solid #edf0f7; cursor: pointer; }
-.liste-satiri:hover .liste-adi { color: #1b3ab0; }
+.liste-satiri { display: flex; flex-direction: row; align-items: center; padding: 10px; border-top: 1px solid #dde3ef; cursor: pointer; }
+.liste-satiri:hover { background-color: #f0f4fd; }
+.liste-bos { margin: 2px 10px 10px 10px; font: 9.5pt 'Segoe UI'; color: #5c647a; }
 .liste-yazisi { flex-grow: 1; }
 .liste-adi { font: 10.5pt 'Segoe UI Semibold'; color: #232838; }
 .liste-bilgisi { font: 9pt 'Segoe UI'; color: #5c647a; }

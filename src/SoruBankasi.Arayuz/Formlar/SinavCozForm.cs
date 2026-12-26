@@ -89,18 +89,31 @@ public partial class SinavCozForm : XtraForm
         else _cevaplar[soruId] = cevap;
     }
 
-    /// <summary>Şıkkı işaretler; işaretli şıkka yeniden basılırsa işareti siler.</summary>
-    private void Isaretle(KartSecenegi secenek)
+    /// <summary>
+    /// Sorunun o harfli şıkkını işaretler ve soruyu açar; işaretli şıkka yeniden basılırsa
+    /// işareti siler. Soruda öyle bir şık yoksa false döner.
+    /// </summary>
+    private bool Isaretle(int sira, string harf)
     {
-        CevapVer(secenek.SoruId, secenek.Isaretli ? "" : secenek.Cevap);
-        SoruyaGec(_sorular.FindIndex(soru => soru.Id == secenek.SoruId));
+        Soru soru = _sorular[sira];
+        KartSecenegi? secenek = KartSecenegi.Olustur(soru, _cevaplar.GetValueOrDefault(soru.Id))
+            .FirstOrDefault(s => s.Harf == harf);
+        if (secenek is null) return false;
+
+        CevapVer(soru.Id, secenek.Isaretli ? "" : secenek.Cevap);
+        SoruyaGec(sira);
+        return true;
     }
 
     /// <summary>Soru kağıdı ile cevap kağıdının ortak tıklama olayı.</summary>
     private void kagit_ElementMouseClick(object sender, DxHtmlElementMouseEventArgs e)
     {
-        if (e.SourceItem is KartSecenegi secenek) Isaretle(secenek);
-        else if (e.SourceItem is CevapSatiri satir) SoruyaGec(satir.No - 1);
+        // Şıkkın id'si "15-B" (sorunun Id'si ve harf), cevap kağıdındaki satırınki "3" (sıra) gibidir
+        string[] id = Sablon.TiklananId(e).Split('-');
+        if (!int.TryParse(id[0], out int sayi)) return; // boş bir yere tıklandı
+
+        if (id.Length == 2) Isaretle(_sorular.FindIndex(soru => soru.Id == sayi), id[1]);
+        else SoruyaGec(sayi - 1);
     }
 
     /// <summary>Klavye: A, B, C... (doğru yanlışta D ve Y) şıkkı işaretler, sağ ve sol ok soru değiştirir.</summary>
@@ -110,11 +123,8 @@ public partial class SinavCozForm : XtraForm
         bool okMu = tus is Keys.Left or Keys.Right;
         if (YaziliMi && (!okMu || txtCevap.Text != "")) return base.ProcessCmdKey(ref msg, tus);
 
-        KartSecenegi? secenek = KartSecenegi.Olustur(Soru, _cevaplar.GetValueOrDefault(Soru.Id))
-            .FirstOrDefault(s => s.Harf == tus.ToString());
-
-        if (secenek is not null) Isaretle(secenek);
-        else if (tus == Keys.Right && btnIleri.Enabled) SoruyaGec(_sira + 1);
+        if (Isaretle(_sira, tus.ToString())) return true;
+        if (tus == Keys.Right && btnIleri.Enabled) SoruyaGec(_sira + 1);
         else if (tus == Keys.Left && btnGeri.Enabled) SoruyaGec(_sira - 1);
         else return base.ProcessCmdKey(ref msg, tus);
         return true;

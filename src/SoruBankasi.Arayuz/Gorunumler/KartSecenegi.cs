@@ -8,6 +8,9 @@ namespace SoruBankasi.Arayuz.Gorunumler;
 /// </summary>
 public record KartSecenegi(int SoruId, string Harf, string Metin, string Cevap, bool Isaretli)
 {
+    /// <summary>Şablondaki id: "15-B" gibi, sorunun Id'si ve şıkkın harfi. Tıklanan şık bundan bulunur.</summary>
+    public string Id => $"{SoruId}-{Harf}";
+
     /// <summary>Sorunun seçeneklerini verilen cevap işaretli olarak döndürür. Boşluk doldurmanın seçeneği yoktur.</summary>
     public static List<KartSecenegi> Olustur(Soru soru, string? isaretliCevap) => soru switch
     {

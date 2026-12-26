@@ -48,7 +48,7 @@ public partial class SorularSayfasi : SayfaTabani
             cmbKonu.EditValue = ButunKonular;
             cmbZorluk.EditValue = ZorlukListesi.Hepsi;
         }
-        viewSorular.FocusedRowHandle = viewSorular.LocateByValue(nameof(Soru.Id), soruId);
+        SatiriSec(viewSorular, soruId);
     }
 
     private void KonulariYukle()

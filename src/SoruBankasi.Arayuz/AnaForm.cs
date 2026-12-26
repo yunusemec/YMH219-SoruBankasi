@@ -30,15 +30,15 @@ public partial class AnaForm : XtraForm
         SayfaEkle(ogeSonuclar, sonuclar, "sonuc");
 
         // Sayfalar birbirini tanımaz; bir sayfada olan şey üzerine hangi sayfanın açılacağına ana form karar verir
-        anaSayfa.SoruTiklandi += (_, soru) =>
+        anaSayfa.SoruTiklandi += (_, soruId) =>
         {
             SayfaAc(ogeSorular);
-            sorular.SoruyuSec(soru.Id);
+            sorular.SoruyuSec(soruId);
         };
-        anaSayfa.SinavTiklandi += (_, sinav) =>
+        anaSayfa.SinavTiklandi += (_, sinavId) =>
         {
             SayfaAc(ogeSinavlar);
-            sinavlar.SinaviSec(sinav.Id);
+            sinavlar.SinaviSec(sinavId);
         };
         anaSayfa.SonucTiklandi += (_, sonucId) =>
         {

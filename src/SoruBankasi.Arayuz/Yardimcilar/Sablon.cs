@@ -13,6 +13,17 @@ internal static class Sablon
 
     public static void Yukle(HtmlTemplate hedef, string ad) => hedef.Set(Oku($"{ad}.html"), Stil);
 
+    /// <summary>
+    /// Tıklanan yere en yakın, id'si olan ögenin id'si (şablonda id="${Id}" gibi yazılır). Yazıya
+    /// tıklanınca olay yazının kendi div'inden gelir, bu yüzden üstündeki ögelere de bakılır.
+    /// </summary>
+    public static string TiklananId(DxHtmlElementMouseEventArgs e)
+    {
+        DxHtmlElement? oge = e.Element;
+        while (oge is not null && string.IsNullOrEmpty(oge.Id)) oge = oge.ParentElement;
+        return oge?.Id ?? "";
+    }
+
     private static string Oku(string dosya)
     {
         using Stream akis = typeof(Sablon).Assembly.GetManifestResourceStream($"SoruBankasi.Arayuz.Kaynaklar.Sablonlar.{dosya}")

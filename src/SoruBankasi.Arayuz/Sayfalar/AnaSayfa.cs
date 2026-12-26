@@ -2,7 +2,6 @@ using DevExpress.Utils.Html;
 using SoruBankasi.Arayuz.Formlar;
 using SoruBankasi.Arayuz.Gorunumler;
 using SoruBankasi.Arayuz.Yardimcilar;
-using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Sayfalar;
 
@@ -17,9 +16,9 @@ public partial class AnaSayfa : SayfaTabani
         Sablon.Yukle(ozet.HtmlTemplate, "ana-sayfa");
     }
 
-    // Bu sayfa, tıklanan kaydın nerede açılacağını bilmez; yalnızca olayı duyurur
-    public event EventHandler<Soru>? SoruTiklandi;
-    public event EventHandler<Sinav>? SinavTiklandi;
+    // Bu sayfa, tıklanan kaydın nerede açılacağını bilmez; yalnızca Id'sini duyurur
+    public event EventHandler<int>? SoruTiklandi;
+    public event EventHandler<int>? SinavTiklandi;
     public event EventHandler<int>? SonucTiklandi;
 
     public override void Yenile()
@@ -45,11 +44,11 @@ public partial class AnaSayfa : SayfaTabani
 
     private void ozet_ElementMouseClick(object sender, DxHtmlElementMouseEventArgs e)
     {
-        switch (e.SourceItem)
-        {
-            case Soru soru: SoruTiklandi?.Invoke(this, soru); break;
-            case Sinav sinav: SinavTiklandi?.Invoke(this, sinav); break;
-            case SonucSatiri sonuc: SonucTiklandi?.Invoke(this, sonuc.Id); break;
-        }
+        if (!int.TryParse(Sablon.TiklananId(e), out int id)) return; // boş bir yere tıklandı
+
+        // Kaydın türü, içinde durduğu listeden bellidir
+        if (e.HasId("harita", includeAncestors: true)) SoruTiklandi?.Invoke(this, id);
+        else if (e.HasId("sinavlar", includeAncestors: true)) SinavTiklandi?.Invoke(this, id);
+        else if (e.HasId("sonuclar", includeAncestors: true)) SonucTiklandi?.Invoke(this, id);
     }
 }

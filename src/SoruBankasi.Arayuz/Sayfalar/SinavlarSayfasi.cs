@@ -53,8 +53,7 @@ public partial class SinavlarSayfasi : SayfaTabani
         KagidiGoster();
     }
 
-    public void SinaviSec(int sinavId)
-        => viewSinavlar.FocusedRowHandle = viewSinavlar.LocateByValue(nameof(SinavSatiri.Id), sinavId);
+    public void SinaviSec(int sinavId) => SatiriSec(viewSinavlar, sinavId);
 
     private void KagidiGoster()
     {

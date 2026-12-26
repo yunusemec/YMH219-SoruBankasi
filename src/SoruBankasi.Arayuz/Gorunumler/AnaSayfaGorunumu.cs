@@ -57,4 +57,6 @@ public class AnaSayfaGorunumu
     public List<HaritaSatiri> Harita { get; }
     public List<Sinav> Sinavlar { get; }
     public List<SonucSatiri> Sonuclar { get; }
+    public bool SinavYokMu => Sinavlar.Count == 0;
+    public bool SonucYokMu => Sonuclar.Count == 0;
 }

@@ -34,8 +34,7 @@ public partial class SonuclarSayfasi : SayfaTabani
     }
 
     /// <summary>Yeni bitirilen sınavın kağıdını açar.</summary>
-    public void SonucuSec(int sonucId)
-        => viewSonuclar.FocusedRowHandle = viewSonuclar.LocateByValue(nameof(SinavSonucu.Id), sonucId);
+    public void SonucuSec(int sonucId) => SatiriSec(viewSonuclar, sonucId);
 
     private void KagidiGoster()
     {

@@ -1,6 +1,6 @@
-<template id="kolay"><div class="nokta yesil" title="${Metin}"></div></template>
-<template id="orta"><div class="nokta sari" title="${Metin}"></div></template>
-<template id="zor"><div class="nokta kirmizi" title="${Metin}"></div></template>
+<template id="kolay"><div class="nokta yesil" id="${Id}" title="${Metin}"></div></template>
+<template id="orta"><div class="nokta sari" id="${Id}" title="${Metin}"></div></template>
+<template id="zor"><div class="nokta kirmizi" id="${Id}" title="${Metin}"></div></template>
 <template id="konu">
   <div class="harita-satiri" dx-class="{RenkliMi: renkli, }">
     <div class="isaret"></div>
@@ -12,7 +12,7 @@
   </div>
 </template>
 <template id="sinav">
-  <div class="liste-satiri">
+  <div class="liste-satiri" id="${Id}">
     <div class="liste-yazisi">
       <div class="liste-adi">${Baslik}</div>
       <div class="liste-bilgisi">${SoruSayisi} soru, {SureDakika} dakika</div>
@@ -20,7 +20,7 @@
   </div>
 </template>
 <template id="sonuc">
-  <div class="liste-satiri">
+  <div class="liste-satiri" id="${Id}">
     <div class="liste-yazisi">
       <div class="liste-adi">${Ogrenci}</div>
       <div class="liste-bilgisi">${Sinav}</div>
@@ -39,16 +39,19 @@
       <div class="harita-zor"><div class="etiket Zor">Zor</div><div class="harita-toplami">${ZorSayisi}</div></div>
       <div class="harita-sayisi">Soru</div>
     </div>
-    <dx-collection class="harita-satirlari" Items="${Harita}" ItemTemplate="konu"></dx-collection>
+    <dx-collection class="harita-satirlari" id="harita" Items="${Harita}" ItemTemplate="konu"></dx-collection>
   </div>
   <div class="yan-sutun">
-    <div class="kagit">
-      <div class="baslik">Hazır sınavlar</div>
-      <dx-collection class="liste" Items="${Sinavlar}" ItemTemplate="sinav"></dx-collection>
-    </div>
     <div class="kagit yan-kagit">
-      <div class="baslik">Son sonuçlar</div>
-      <dx-collection class="liste" Items="${Sonuclar}" ItemTemplate="sonuc"></dx-collection>
+      <div class="baslik yan-baslik">Hazır sınavlar</div>
+      <dx-collection class="liste" id="sinavlar" Items="${Sinavlar}" ItemTemplate="sinav"></dx-collection>
+      <div dx-class="{SinavYokMu: liste-bos, gizli}">Henüz sınav yok. "Yeni sınav" ile ilkini hazırla.</div>
+    </div>
+    <div class="yan-bosluk"></div>
+    <div class="kagit yan-kagit">
+      <div class="baslik yan-baslik">Son sonuçlar</div>
+      <dx-collection class="liste" id="sonuclar" Items="${Sonuclar}" ItemTemplate="sonuc"></dx-collection>
+      <div dx-class="{SonucYokMu: liste-bos, gizli}">Henüz sonuç yok. Bir sınav çözülünce notu burada görünür.</div>
     </div>
   </div>
 </div>

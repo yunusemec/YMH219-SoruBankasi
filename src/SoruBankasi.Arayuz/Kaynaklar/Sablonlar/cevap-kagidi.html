@@ -1,8 +1,8 @@
 <template id="kabarcik">
-  <div class="optik" dx-class="{Isaretli: dolu, }">${Harf}</div>
+  <div class="optik" id="${Id}" dx-class="{Isaretli: dolu, }">${Harf}</div>
 </template>
 <template id="satir">
-  <div class="optik-satiri" dx-class="{AcikMi: acik-satir, }">
+  <div class="optik-satiri" id="${No}" dx-class="{AcikMi: acik-satir, }">
     <div class="isaret"></div>
     <div class="optik-no">${No}</div>
     <dx-collection class="optikler" Items="${Kabarciklar}" ItemTemplate="kabarcik"></dx-collection>
