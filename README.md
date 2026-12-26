@@ -82,7 +82,7 @@ Beş parçalı çapraz doğrulamada, modelin hiç görmediği sorularda ilk tahm
 powershell -ExecutionPolicy Bypass -File kurulum\setup-hazirla.ps1
 ```
 
-[Inno Setup 6](https://jrsoftware.org/isdl.php) gerekir. Sonuç `kurulum\cikti\SoruBankasiKurulum.exe` dosyasıdır; .NET içinde geldiği için kurulan bilgisayarda ayrıca .NET istemez. DevExpress deneme lisansıyla derlenen program dağıtılamadığından hazır setup dosyası repoda bulunmaz.
+[Inno Setup 6](https://jrsoftware.org/isdl.php) gerekir. Sonuç `kurulum\cikti\SoruBankasiKurulum.exe` dosyasıdır; .NET içinde geldiği için kurulan bilgisayarda ayrıca .NET istemez. DevExpress'in deneme lisansı kendi dosyalarının dağıtılmasına izin vermediği için hazır setup dosyası repoda bulunmaz.
 
 ## Geliştirme
 
