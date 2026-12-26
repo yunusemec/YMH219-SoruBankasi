@@ -118,6 +118,7 @@ public partial class SoruDuzenleForm : XtraForm
         pnlCoktanSecmeli.Visible = rgTur.SelectedIndex == 0;
         pnlDogruYanlis.Visible = rgTur.SelectedIndex == 1;
         pnlBosluk.Visible = rgTur.SelectedIndex == 2;
+        lblCevap.Text = rgTur.SelectedIndex == 0 ? "Seçenekler (doğru olanı işaretle)" : "Doğru cevap";
     }
 
     /// <summary>
@@ -172,6 +173,7 @@ public partial class SoruDuzenleForm : XtraForm
 
     private void OnerileriGoster(List<KonuTahmini> oneriler)
     {
+        rgOneri.EditValue = null; // eski önerinin seçimi kalırsa yeni ilk öneri konuya yazılmaz
         rgOneri.Properties.Items.Clear();
         foreach (KonuTahmini oneri in oneriler)
             rgOneri.Properties.Items.Add(new DevExpress.XtraEditors.Controls.RadioGroupItem(

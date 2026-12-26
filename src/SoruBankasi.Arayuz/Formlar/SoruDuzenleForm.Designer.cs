@@ -231,7 +231,7 @@ namespace SoruBankasi.Arayuz.Formlar
             lblCevap.Name = "lblCevap";
             lblCevap.Size = new System.Drawing.Size(60, 17);
             lblCevap.TabIndex = 13;
-            lblCevap.Text = "Cevap (doğru olanı işaretle)";
+            lblCevap.Text = "Seçenekler (doğru olanı işaretle)";
             // 
             // pnlCoktanSecmeli
             // 
