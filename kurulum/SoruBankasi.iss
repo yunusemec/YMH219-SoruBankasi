@@ -27,6 +27,8 @@ UninstallDisplayName={#Ad}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+WizardImageFile=gorsel-buyuk.png
+WizardSmallImageFile=gorsel-kucuk.png
 
 [Languages]
 Name: "turkce"; MessagesFile: "compiler:Languages\Turkish.isl"
