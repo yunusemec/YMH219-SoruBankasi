@@ -1,0 +1,115 @@
+/* Kağıt: beyaz zeminli kart */
+.kagit { background-color: #ffffff; border: 1px solid #dde3ef; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; }
+.baslik { font: 14pt 'Bahnschrift SemiBold'; color: #232838; }
+.aciklama { font: 9.5pt 'Segoe UI'; color: #5c647a; margin-top: 3px; }
+.satir { display: flex; flex-direction: row; align-items: center; }
+.bosluk { flex-grow: 1; }
+.gizli { display: none; }
+
+/* Kabarcık: optik formdaki gibi, işaretlenince içi dolar */
+.kabarcik { width: 28px; height: 28px; border: 2px solid #1b3ab0; border-radius: 16px; color: #1b3ab0; font: 11pt 'Bahnschrift SemiBold'; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.isaretli .kabarcik { background-color: #1b3ab0; color: #ffffff; }
+
+/* Etiket: yeşil kolay ya da doğru, sarı orta ya da yarım puan, kırmızı zor ya da yanlış */
+.etiket { padding: 3px 12px; border-radius: 11px; font: 9.5pt 'Segoe UI Semibold'; flex-shrink: 0; }
+.Kolay { background-color: #c8eed8; color: #14663f; }
+.Orta { background-color: #ffe6a0; color: #725000; }
+.Zor { background-color: #fbd0d0; color: #a02020; }
+.Dogru { background-color: #c8eed8; color: #14663f; }
+.Yarim { background-color: #ffe6a0; color: #725000; }
+.Yanlis { background-color: #fbd0d0; color: #a02020; }
+
+/* Soru kartı */
+.kunye { font: 9.5pt 'Segoe UI'; color: #5c647a; margin-left: 8px; margin-right: 10px; }
+.puan { font: 14pt 'Bahnschrift SemiBold'; color: #1b3ab0; }
+.soru-metni { font: 13pt 'Segoe UI'; color: #232838; margin: 18px 0px 14px 0px; }
+.secenekler { display: flex; flex-direction: column; }
+.secenek { display: flex; flex-direction: row; align-items: center; padding: 7px 0px; }
+.secenek-yazisi { margin-left: 12px; font: 11pt 'Segoe UI'; color: #232838; }
+.isaretli .secenek-yazisi { font: 11pt 'Segoe UI Semibold'; }
+.yazili-cevap { font: 14pt 'Segoe UI Semibold'; color: #1b3ab0; padding: 4px 2px 6px 2px; border-bottom: 2px solid #1b3ab0; }
+.dip { margin-top: 16px; padding-top: 14px; border-top: 1px solid #dde3ef; font: 9.5pt 'Segoe UI'; color: #5c647a; }
+
+/* Ana sayfa */
+.ana-sayfa { display: flex; flex-direction: row; align-items: flex-start; }
+.harita { flex-grow: 1; }
+.harita-basligi { display: flex; flex-direction: row; align-items: center; margin-top: 14px; padding: 0px 10px 8px 10px; border-bottom: 2px solid #232838; font: 9.5pt 'Segoe UI'; color: #5c647a; }
+.harita-basligi .harita-konusu { width: 206px; margin-left: 0px; font: 9.5pt 'Segoe UI'; color: #5c647a; }
+.harita-basligi .harita-sayisi { font: 9.5pt 'Segoe UI'; color: #5c647a; }
+.harita-toplami { margin-left: 7px; font: 12pt 'Bahnschrift SemiBold'; color: #232838; }
+.harita-satirlari { display: flex; flex-direction: column; }
+.harita-satiri { display: flex; flex-direction: row; align-items: center; padding: 8px 10px; border-bottom: 1px solid #c8d0e2; }
+.renkli { background-color: #f0f4fd; }
+.isaret { width: 12px; height: 5px; background-color: #232838; flex-shrink: 0; }
+.harita-konusu { width: 180px; margin-left: 14px; font: 10.5pt 'Segoe UI Semibold'; color: #232838; flex-shrink: 0; }
+.harita-kolay { width: 108px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+.harita-orta { width: 158px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-grow: 1; }
+.harita-zor { width: 84px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+.nokta { width: 16px; height: 16px; border-radius: 8px; margin: 2px 4px; cursor: pointer; }
+.yesil { background-color: #2e9e66; }
+.sari { background-color: #d08c00; }
+.kirmizi { background-color: #d04545; }
+.nokta:hover { background-color: #232838; }
+.harita-sayisi { width: 34px; font: 12pt 'Bahnschrift SemiBold'; color: #1b3ab0; text-align: right; flex-shrink: 0; }
+.yan-sutun { width: 300px; margin-left: 18px; display: flex; flex-direction: column; flex-shrink: 0; }
+.yan-kagit { margin-top: 18px; }
+.liste { display: flex; flex-direction: column; margin-top: 8px; }
+.liste-satiri { display: flex; flex-direction: row; align-items: center; padding: 10px 0px; border-top: 1px solid #edf0f7; cursor: pointer; }
+.liste-satiri:hover .liste-adi { color: #1b3ab0; }
+.liste-yazisi { flex-grow: 1; }
+.liste-adi { font: 10.5pt 'Segoe UI Semibold'; color: #232838; }
+.liste-bilgisi { font: 9pt 'Segoe UI'; color: #5c647a; }
+
+/* Sınav ekranı */
+.sinav-kagidi { padding: 26px 30px; }
+.soru-no { font: 14pt 'Bahnschrift SemiBold'; color: #232838; margin-right: 6px; }
+.sinav-metni { font: 15pt 'Segoe UI'; color: #232838; margin: 20px 0px 18px 0px; }
+.sik { display: flex; flex-direction: row; align-items: center; padding: 9px 12px; margin: 3px 0px; border: 1px solid #dde3ef; border-radius: 10px; cursor: pointer; }
+.sik:hover { background-color: #f3f6fd; border: 1px solid #9db0ee; }
+.isaretli-sik { background-color: #e1e8fc; border: 1px solid #1b3ab0; }
+.isaretli-sik .kabarcik { background-color: #1b3ab0; color: #ffffff; }
+.isaretli-sik .sik-yazisi { font: 12.5pt 'Segoe UI Semibold'; }
+.buyuk-kabarcik { width: 32px; height: 32px; border-radius: 18px; font: 13pt 'Bahnschrift SemiBold'; }
+.sik-yazisi { margin-left: 14px; font: 12.5pt 'Segoe UI'; color: #232838; flex-grow: 1; }
+
+/* Optik cevap kağıdı */
+.optik-kagit { padding: 20px 18px; }
+.optik-satirlari { display: flex; flex-direction: column; margin-top: 12px; }
+.optik-satiri { display: flex; flex-direction: row; align-items: center; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.optik-satiri:hover { background-color: #f3f6fd; }
+.acik-satir { background-color: #dbe4fd; }
+.optik-no { width: 26px; margin-left: 12px; font: 11pt 'Bahnschrift SemiBold'; color: #232838; flex-shrink: 0; }
+.optikler { display: flex; flex-direction: row; }
+.optik { width: 22px; height: 22px; border: 1px solid #7f8fcb; border-radius: 12px; margin: 0px 4px; font: 9pt 'Bahnschrift'; color: #5c6fb5; background-color: #ffffff; display: flex; align-items: center; justify-content: center; }
+.dolu { background-color: #232838; border: 1px solid #232838; color: #ffffff; }
+.optik-yazi { flex-grow: 1; min-height: 22px; margin-left: 4px; font: 10pt 'Segoe UI Semibold'; color: #232838; border-bottom: 1px solid #7f8fcb; }
+
+/* Okunmuş kağıt: not, öğretmenin kırmızı kalemiyle yuvarlak içinde */
+.kirmizi-kalem { width: 74px; height: 74px; border: 3px solid #c62828; border-radius: 40px; font: 21pt 'Bahnschrift SemiBold'; color: #c62828; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sonuc-ozeti { margin: 16px 0px 14px 0px; }
+.sonuc-ozeti .etiket { margin-right: 8px; }
+.sonuc-sorulari { display: flex; flex-direction: column; border-top: 2px solid #232838; }
+.sonuc-sorusu { display: flex; flex-direction: row; align-items: center; padding: 9px 10px; border-bottom: 1px solid #c8d0e2; }
+.sonuc-govdesi { flex-grow: 1; margin-right: 12px; }
+.sonuc-metni { font: 10pt 'Segoe UI'; color: #232838; }
+.sonuc-cevabi { margin-top: 3px; font: 10pt 'Segoe UI Semibold'; color: #1b3ab0; }
+.sonuc-dogrusu { margin-top: 2px; font: 10pt 'Segoe UI Semibold'; color: #14663f; }
+
+/* Sınavın ekrandaki kağıdı */
+.kagit-basligi { font: 17pt 'Bahnschrift SemiBold'; color: #232838; }
+.kagit-sorulari { display: flex; flex-direction: column; margin-top: 16px; border-top: 2px solid #232838; }
+.kagit-sorusu { display: flex; flex-direction: column; padding: 13px 0px; border-bottom: 1px solid #c8d0e2; }
+.kagit-no { font: 11pt 'Bahnschrift SemiBold'; color: #1b3ab0; }
+.kagit-metni { margin-top: 5px; font: 11pt 'Segoe UI'; color: #232838; }
+.kagit-secenekleri { display: flex; flex-direction: column; margin-top: 4px; }
+.kagit-secenegi { margin-top: 3px; font: 10.5pt 'Segoe UI'; color: #232838; }
+
+/* Sınav hazırlarken yandaki özet */
+.ozet-kagidi { padding: 18px 20px; }
+.ozet-sayisi { font: 30pt 'Bahnschrift SemiBold'; color: #1b3ab0; }
+.ozet-birimi { margin-left: 8px; font: 12pt 'Segoe UI'; color: #232838; }
+.ozet-zorluk { display: flex; flex-direction: row; align-items: center; margin-top: 8px; }
+.ozet-konulari { display: flex; flex-direction: column; margin-top: 14px; border-top: 2px solid #232838; }
+.ozet-konusu { display: flex; flex-direction: row; align-items: center; padding: 6px 0px; border-bottom: 1px solid #dde3ef; }
+.ozet-adi { flex-grow: 1; font: 9.5pt 'Segoe UI'; color: #232838; }
+.ozet-adedi { font: 11pt 'Bahnschrift SemiBold'; color: #232838; }

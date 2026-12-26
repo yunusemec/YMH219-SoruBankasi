@@ -1,6 +1,7 @@
 using DevExpress.Drawing;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
+using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Raporlar;
@@ -16,7 +17,8 @@ public class CevapAnahtariRaporu : SinavRaporu
     {
         XRTable baslik = Tablo(new[] { "'No'", "'Soru'", "'Doğru cevap'", "'Puan'" });
         baslik.Font = new DXFont("Segoe UI", 10, DXFontStyle.Bold);
-        baslik.BackColor = Color.FromArgb(235, 240, 247);
+        baslik.BackColor = Tema.Murekkep;
+        baslik.ForeColor = Color.White;
         var baslikBandi = new PageHeaderBand { HeightF = 26 };
         baslikBandi.Controls.Add(baslik);
 

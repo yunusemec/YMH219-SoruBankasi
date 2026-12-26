@@ -1,0 +1,54 @@
+<template id="kolay"><div class="nokta yesil" title="${Metin}"></div></template>
+<template id="orta"><div class="nokta sari" title="${Metin}"></div></template>
+<template id="zor"><div class="nokta kirmizi" title="${Metin}"></div></template>
+<template id="konu">
+  <div class="harita-satiri" dx-class="{RenkliMi: renkli, }">
+    <div class="isaret"></div>
+    <div class="harita-konusu">${Konu}</div>
+    <dx-collection class="harita-kolay" Items="${Kolaylar}" ItemTemplate="kolay"></dx-collection>
+    <dx-collection class="harita-orta" Items="${Ortalar}" ItemTemplate="orta"></dx-collection>
+    <dx-collection class="harita-zor" Items="${Zorlar}" ItemTemplate="zor"></dx-collection>
+    <div class="harita-sayisi">${SoruSayisi}</div>
+  </div>
+</template>
+<template id="sinav">
+  <div class="liste-satiri">
+    <div class="liste-yazisi">
+      <div class="liste-adi">${Baslik}</div>
+      <div class="liste-bilgisi">${SoruSayisi} soru, {SureDakika} dakika</div>
+    </div>
+  </div>
+</template>
+<template id="sonuc">
+  <div class="liste-satiri">
+    <div class="liste-yazisi">
+      <div class="liste-adi">${Ogrenci}</div>
+      <div class="liste-bilgisi">${Sinav}</div>
+    </div>
+    <div class="etiket" dx-class="{NotRengi}">${Not}</div>
+  </div>
+</template>
+<div class="ana-sayfa">
+  <div class="kagit harita">
+    <div class="baslik">Soru haritası</div>
+    <div class="aciklama">Her yuvarlak bir soru. Üstüne gelince soruyu gösterir, tıklayınca açar.</div>
+    <div class="harita-basligi">
+      <div class="harita-konusu">Konu</div>
+      <div class="harita-kolay"><div class="etiket Kolay">Kolay</div><div class="harita-toplami">${KolaySayisi}</div></div>
+      <div class="harita-orta"><div class="etiket Orta">Orta</div><div class="harita-toplami">${OrtaSayisi}</div></div>
+      <div class="harita-zor"><div class="etiket Zor">Zor</div><div class="harita-toplami">${ZorSayisi}</div></div>
+      <div class="harita-sayisi">Soru</div>
+    </div>
+    <dx-collection class="harita-satirlari" Items="${Harita}" ItemTemplate="konu"></dx-collection>
+  </div>
+  <div class="yan-sutun">
+    <div class="kagit">
+      <div class="baslik">Hazır sınavlar</div>
+      <dx-collection class="liste" Items="${Sinavlar}" ItemTemplate="sinav"></dx-collection>
+    </div>
+    <div class="kagit yan-kagit">
+      <div class="baslik">Son sonuçlar</div>
+      <dx-collection class="liste" Items="${Sonuclar}" ItemTemplate="sonuc"></dx-collection>
+    </div>
+  </div>
+</div>

@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Kaynaklar\*.svg" />
+    <EmbeddedResource Include="Kaynaklar\Sablonlar\*.*" />
   </ItemGroup>
 
   <ItemGroup>

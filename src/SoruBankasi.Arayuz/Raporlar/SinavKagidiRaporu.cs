@@ -1,6 +1,7 @@
 using DevExpress.Drawing;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
+using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Raporlar;
@@ -15,12 +16,12 @@ public class SinavKagidiRaporu : SinavRaporu
         UstBilgi.HeightF = 125;
         UstBilgi.Controls.Add(Etiket("Ad Soyad: ______________________________     Numara: ________________     Not: __________",
             0, 70, Genislik, 20));
-        UstBilgi.Controls.Add(new XRLine { BoundsF = new RectangleF(0, 100, Genislik, 6), ForeColor = Color.Gray });
+        UstBilgi.Controls.Add(new XRLine { BoundsF = new RectangleF(0, 100, Genislik, 6), ForeColor = Tema.Kursun });
 
         var detay = new DetailBand { HeightF = 60, KeepTogether = true };
         XRLabel puan = VeriEtiketi(nameof(Satir.Puan), Genislik - 60, 0, 60, 20);
         puan.TextAlignment = TextAlignment.TopRight;
-        puan.ForeColor = Color.DimGray;
+        puan.ForeColor = Tema.KursunAcik;
         XRLabel cevapAlani = VeriEtiketi(nameof(Satir.CevapAlani), 28, 24, Genislik - 28, 20);
         cevapAlani.CanGrow = true;
 

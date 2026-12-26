@@ -1,0 +1,14 @@
+<template id="konu">
+  <div class="ozet-konusu"><div class="ozet-adi">${Konu}</div><div class="ozet-adedi">${Adet}</div></div>
+</template>
+<div class="kagit ozet-kagidi">
+  <div class="satir">
+    <div class="ozet-sayisi">${SoruSayisi}</div>
+    <div class="ozet-birimi">soru seçildi</div>
+  </div>
+  <div class="aciklama">${ToplamPuan}</div>
+  <div class="ozet-zorluk"><div class="etiket Kolay">Kolay</div><div class="bosluk"></div><div class="ozet-adedi">${KolaySayisi}</div></div>
+  <div class="ozet-zorluk"><div class="etiket Orta">Orta</div><div class="bosluk"></div><div class="ozet-adedi">${OrtaSayisi}</div></div>
+  <div class="ozet-zorluk"><div class="etiket Zor">Zor</div><div class="bosluk"></div><div class="ozet-adedi">${ZorSayisi}</div></div>
+  <dx-collection class="ozet-konulari" Items="${Konular}" ItemTemplate="konu"></dx-collection>
+</div>

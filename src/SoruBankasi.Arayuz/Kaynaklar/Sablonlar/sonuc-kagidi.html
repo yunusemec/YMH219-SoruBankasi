@@ -1,0 +1,29 @@
+<template id="soru">
+  <div class="sonuc-sorusu" dx-class="{RenkliMi: renkli, }">
+    <div class="isaret"></div>
+    <div class="optik-no">${No}</div>
+    <div class="sonuc-govdesi">
+      <div class="sonuc-metni">${Metin}</div>
+      <div class="sonuc-cevabi">${Cevap}</div>
+      <div dx-class="{DogrusuVarMi: sonuc-dogrusu, gizli}">${Dogrusu}</div>
+    </div>
+    <div class="etiket" dx-class="{Durum}">${Puan}</div>
+  </div>
+</template>
+<div class="kagit">
+  <div class="satir">
+    <div>
+      <div class="baslik">${Ogrenci}</div>
+      <div class="aciklama">${Sinav}</div>
+      <div class="aciklama">${Tarih}</div>
+    </div>
+    <div class="bosluk"></div>
+    <div class="kirmizi-kalem">${Not}</div>
+  </div>
+  <div class="satir sonuc-ozeti">
+    <div class="etiket Dogru">${DogruSayisi}</div>
+    <div class="etiket Yarim">${YarimSayisi}</div>
+    <div class="etiket Yanlis">${YanlisSayisi}</div>
+  </div>
+  <dx-collection class="sonuc-sorulari" Items="${Sorular}" ItemTemplate="soru"></dx-collection>
+</div>

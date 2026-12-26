@@ -1,0 +1,16 @@
+<template id="secenek">
+  <div class="sik" dx-class="{Isaretli: isaretli-sik, }">
+    <div class="kabarcik buyuk-kabarcik">${Harf}</div>
+    <div class="sik-yazisi">${Metin}</div>
+  </div>
+</template>
+<div class="kagit sinav-kagidi">
+  <div class="satir">
+    <div class="soru-no">${No}</div>
+    <div class="kunye">${Tur}</div>
+    <div class="bosluk"></div>
+    <div class="puan">${Puan} puan</div>
+  </div>
+  <div class="sinav-metni">${Metin}</div>
+  <dx-collection class="secenekler" Items="${Secenekler}" ItemTemplate="secenek"></dx-collection>
+</div>

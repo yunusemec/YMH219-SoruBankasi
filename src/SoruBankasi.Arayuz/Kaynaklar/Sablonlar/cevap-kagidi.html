@@ -1,0 +1,16 @@
+<template id="kabarcik">
+  <div class="optik" dx-class="{Isaretli: dolu, }">${Harf}</div>
+</template>
+<template id="satir">
+  <div class="optik-satiri" dx-class="{AcikMi: acik-satir, }">
+    <div class="isaret"></div>
+    <div class="optik-no">${No}</div>
+    <dx-collection class="optikler" Items="${Kabarciklar}" ItemTemplate="kabarcik"></dx-collection>
+    <div dx-class="{YaziliMi: optik-yazi, gizli}">${Yazi}</div>
+  </div>
+</template>
+<div class="kagit optik-kagit">
+  <div class="baslik">Cevap kağıdı</div>
+  <div class="aciklama">${Ozet}</div>
+  <dx-collection class="optik-satirlari" Items="${Satirlar}" ItemTemplate="satir"></dx-collection>
+</div>

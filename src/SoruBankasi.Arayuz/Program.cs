@@ -1,5 +1,3 @@
-using DevExpress.LookAndFeel;
-using DevExpress.XtraEditors;
 using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Veri;
 
@@ -14,8 +12,7 @@ internal static class Program
         Application.ThreadException += (_, e) => Mesaj.BeklenmeyenHata(e.Exception);
 
         Turkcelestirme.Uygula();
-        WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.75F);
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        Tema.Uygula();
 
         try
         {

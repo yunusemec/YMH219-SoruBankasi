@@ -2,6 +2,7 @@ using DevExpress.Drawing;
 using DevExpress.Drawing.Printing;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
+using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Raporlar;
@@ -22,7 +23,9 @@ public abstract class SinavRaporu : XtraReport
         Font = new DXFont("Segoe UI", 10);
 
         UstBilgi = new ReportHeaderBand { HeightF = 70 };
-        UstBilgi.Controls.Add(Etiket(baslik, 0, 0, Genislik, 30, new DXFont("Segoe UI", 16, DXFontStyle.Bold)));
+        XRLabel buyukBaslik = Etiket(baslik, 0, 0, Genislik, 30, new DXFont("Segoe UI", 16, DXFontStyle.Bold));
+        buyukBaslik.ForeColor = Tema.Murekkep;
+        UstBilgi.Controls.Add(buyukBaslik);
         UstBilgi.Controls.Add(Etiket(
             $"{sinav.SoruSayisi} soru   |   {sinav.ToplamPuan} puan   |   {sinav.SureDakika} dakika",
             0, 34, Genislik, 20));

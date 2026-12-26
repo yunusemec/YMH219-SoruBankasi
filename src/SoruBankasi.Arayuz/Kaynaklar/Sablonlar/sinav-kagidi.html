@@ -1,0 +1,18 @@
+<template id="secenek"><div class="kagit-secenegi">${Cevap}</div></template>
+<template id="soru">
+  <div class="kagit-sorusu">
+    <div class="satir">
+      <div class="kagit-no">${No}</div>
+      <div class="kunye">${Tur}</div>
+      <div class="bosluk"></div>
+      <div class="kunye">${Puan} puan</div>
+    </div>
+    <div class="kagit-metni">${Metin}</div>
+    <dx-collection class="kagit-secenekleri" Items="${Secenekler}" ItemTemplate="secenek"></dx-collection>
+  </div>
+</template>
+<div class="kagit">
+  <div class="kagit-basligi">${Baslik}</div>
+  <div class="aciklama">${Bilgi}</div>
+  <dx-collection class="kagit-sorulari" Items="${Sorular}" ItemTemplate="soru"></dx-collection>
+</div>
