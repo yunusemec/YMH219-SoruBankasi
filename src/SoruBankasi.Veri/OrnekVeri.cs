@@ -15,11 +15,16 @@ public static class OrnekVeri
         baglam.SaveChanges();
     }
 
-    /// <summary>Her konudan orta zorlukta bir soru alır: 11 konu, 110 puan.</summary>
+    /// <summary>Her konudan orta zorlukta bir soru alır, soru türlerini sırayla değiştirir: 11 soru, 110 puan.</summary>
     private static Sinav OrnekSinav(List<Soru> sorular)
     {
         var sinav = new Sinav("Genel tekrar sınavı", 25);
-        sinav.SoruEkle(sorular.Where(s => s.Zorluk == Zorluk.Orta).DistinctBy(s => s.KonuId));
+
+        foreach (var konununSorulari in sorular.Where(s => s.Zorluk == Zorluk.Orta).GroupBy(s => s.KonuId))
+        {
+            List<Soru> turlerinIlki = konununSorulari.DistinctBy(s => s.TurAdi).ToList();
+            sinav.SoruEkle(turlerinIlki[sinav.SoruSayisi % turlerinIlki.Count]);
+        }
         return sinav;
     }
 }

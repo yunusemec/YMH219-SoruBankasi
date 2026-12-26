@@ -40,6 +40,8 @@ public class OrnekVeriTestleri : IDisposable
     {
         Sinav sinav = _vt.Sinavlar.Listele().Single();
         Assert.Equal((11, 110), (sinav.SoruSayisi, sinav.ToplamPuan));
+        Assert.Equal(11, sinav.Sorular.Select(s => s.Soru!.KonuId).Distinct().Count());
+        Assert.Equal(3, sinav.Sorular.Select(s => s.Soru!.TurAdi).Distinct().Count());
     }
 
     [Fact]
