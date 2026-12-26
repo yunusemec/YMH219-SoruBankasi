@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SoruBankasi.Is/SoruBankasi.Is.csproj" />
+    <Project Path="src/SoruBankasi.Veri/SoruBankasi.Veri.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/SoruBankasi.Testler/SoruBankasi.Testler.csproj" />
+  </Folder>
+</Solution>
