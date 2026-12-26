@@ -52,7 +52,7 @@ Veritabanı ilk açılışta `%LocalAppData%\SoruBankasi\sorubankasi.db` dosyas�
 | `src/SoruBankasi.Is` | Varlık sınıfları, iş kuralları, servisler, konu tahmincisi. Veritabanını ve arayüzü bilmez. |
 | `src/SoruBankasi.Veri` | EF Core bağlamı, depolar, örnek veriler. |
 | `src/SoruBankasi.Arayuz` | DevExpress formları, sayfalar ve PDF raporları. |
-| `test/SoruBankasi.Testler` | 62 birim ve veritabanı testi. |
+| `test/SoruBankasi.Testler` | 63 birim ve veritabanı testi. |
 
 Nesne tabanlı yapının merkezi `Soru` sınıfıdır. Bu özet (abstract) sınıftan `CoktanSecmeliSoru`, `DogruYanlisSoru` ve `BoslukDoldurmaSoru` türer; sınav puanlanırken her soru kendi `Puanla` metodunu çalıştırır.
 
