@@ -75,7 +75,7 @@ public partial class SinavCozForm : XtraForm
         cevapAlani.Focus();
     }
 
-    /// <summary>Boşluk doldurma dışındaki türlerde işaretlenecek seçenekler.</summary>
+    /// <summary>İşaretlenecek seçenekler. Boşsa cevap yazıyla verilir.</summary>
     private static string[] SecenekleriBul(Soru soru) => soru switch
     {
         CoktanSecmeliSoru coktan => coktan.Secenekler.OrderBy(s => s.Sira).Select(s => s.ToString()).ToArray(),
@@ -97,7 +97,7 @@ public partial class SinavCozForm : XtraForm
 
     private void txtCevap_EditValueChanged(object sender, EventArgs e)
     {
-        if (Soru is BoslukDoldurmaSoru) CevapVer(txtCevap.Text);
+        if (SecenekleriBul(Soru).Length == 0) CevapVer(txtCevap.Text); // seçeneği olmayan soruda cevap yazılır
     }
 
     private void btnGeri_Click(object sender, EventArgs e) => SoruyuGoster(_sira - 1);
