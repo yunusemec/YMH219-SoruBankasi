@@ -7,26 +7,30 @@ namespace SoruBankasi.Arayuz.Sayfalar;
 /// <summary>Solda dersler, sağda seçili dersin konuları.</summary>
 public partial class DerslerSayfasi : SayfaTabani
 {
-    // Tablo satırları: varlığın yanında hesaplanan sayı da gösterilir
+    // Tablo satırları: varlığın yanında hesaplanan sayılar da gösterilir
     private record DersSatiri(Ders Ders, int KonuSayisi)
     {
         public string Ad => Ders.Ad;
     }
 
-    private record KonuSatiri(Konu Konu, int SoruSayisi)
+    private record KonuSatiri(Konu Konu, int Kolay, int Orta, int Zor)
     {
         public string Ad => Konu.Ad;
+        public int Toplam => Kolay + Orta + Zor;
     }
 
     public DerslerSayfasi(UygulamaServisleri servisler) : base(servisler)
     {
         InitializeComponent();
-        btnDersEkle.ImageOptions.SvgImage = btnKonuEkle.ImageOptions.SvgImage = Simge.Al("ekle");
-        btnDersAdi.ImageOptions.SvgImage = btnKonuAdi.ImageOptions.SvgImage = Simge.Al("duzenle");
-        btnDersSil.ImageOptions.SvgImage = btnKonuSil.ImageOptions.SvgImage = Simge.Al("sil");
+        Tema.AnaDugme(btnDersEkle, "ekle");
+        Tema.Dugme(btnDersAdi, "duzenle");
+        Tema.Dugme(btnDersSil, "sil");
+        Tema.AnaDugme(btnKonuEkle, "ekle");
+        Tema.Dugme(btnKonuAdi, "duzenle");
+        Tema.Dugme(btnKonuSil, "sil");
+        Tema.Tablo(viewDersler);
+        Tema.Tablo(viewKonular);
     }
-
-    public override string Baslik => "Dersler ve konular";
 
     private Ders? SeciliDers => (viewDersler.GetFocusedRow() as DersSatiri)?.Ders;
     private Konu? SeciliKonu => (viewKonular.GetFocusedRow() as KonuSatiri)?.Konu;
@@ -36,9 +40,12 @@ public partial class DerslerSayfasi : SayfaTabani
         List<Konu> konular = Servisler.Ders.KonulariListele();
         int satir = viewDersler.FocusedRowHandle;
 
-        gridDersler.DataSource = Servisler.Ders.DersleriListele()
+        List<DersSatiri> dersler = Servisler.Ders.DersleriListele()
             .Select(ders => new DersSatiri(ders, konular.Count(k => k.DersId == ders.Id)))
             .ToList();
+
+        gridDersler.DataSource = dersler;
+        lblAciklama.Text = $"{dersler.Count} ders, {konular.Count} konu";
         viewDersler.FocusedRowHandle = satir;
         KonulariGoster();
     }
@@ -50,9 +57,19 @@ public partial class DerslerSayfasi : SayfaTabani
 
         gridKonular.DataSource = Servisler.Ders.KonulariListele()
             .Where(konu => konu.DersId == SeciliDers?.Id)
-            .Select(konu => new KonuSatiri(konu, sorular.Count(s => s.KonuId == konu.Id)))
+            .Select(konu => new KonuSatiri(konu, Say(konu, Zorluk.Kolay), Say(konu, Zorluk.Orta), Say(konu, Zorluk.Zor)))
             .ToList();
         viewKonular.FocusedRowHandle = satir;
+
+        int Say(Konu konu, Zorluk zorluk) => sorular.Count(s => s.KonuId == konu.Id && s.Zorluk == zorluk);
+    }
+
+    /// <summary>Kolay, orta ve zor soru sayılarını renkli etiket olarak çizer.</summary>
+    private void viewKonular_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)
+    {
+        if (e.Column == colKolay) Etiket.Ciz(e, $"{e.CellValue}", Tema.Yesil);
+        else if (e.Column == colOrta) Etiket.Ciz(e, $"{e.CellValue}", Tema.Sari);
+        else if (e.Column == colZor) Etiket.Ciz(e, $"{e.CellValue}", Tema.Kirmizi);
     }
 
     /// <summary>İşlem kurala uyarsa listeyi yeniler, uymazsa nedenini gösterir.</summary>

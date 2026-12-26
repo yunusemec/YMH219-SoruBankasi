@@ -18,134 +18,208 @@ namespace SoruBankasi.Arayuz.Formlar
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            pnlUst = new DevExpress.XtraEditors.PanelControl();
             lblBaslik = new DevExpress.XtraEditors.LabelControl();
+            lblOgrenci = new DevExpress.XtraEditors.LabelControl();
             lblKalan = new DevExpress.XtraEditors.LabelControl();
-            prgCevaplanan = new DevExpress.XtraEditors.ProgressBarControl();
-            lblSoruNo = new DevExpress.XtraEditors.LabelControl();
-            txtSoru = new DevExpress.XtraEditors.MemoEdit();
-            rgSecenekler = new DevExpress.XtraEditors.RadioGroup();
-            txtCevap = new DevExpress.XtraEditors.TextEdit();
+            pnlAlt = new DevExpress.XtraEditors.PanelControl();
             btnGeri = new DevExpress.XtraEditors.SimpleButton();
             btnIleri = new DevExpress.XtraEditors.SimpleButton();
+            lblKlavye = new DevExpress.XtraEditors.LabelControl();
             btnBitir = new DevExpress.XtraEditors.SimpleButton();
+            pnlSag = new DevExpress.XtraEditors.PanelControl();
+            cevapKagidi = new DevExpress.XtraEditors.HtmlContentControl();
+            pnlOrta = new DevExpress.XtraEditors.XtraScrollableControl();
+            soruKagidi = new DevExpress.XtraEditors.HtmlContentControl();
+            pnlCevap = new DevExpress.XtraEditors.PanelControl();
+            lblCevap = new DevExpress.XtraEditors.LabelControl();
+            txtCevap = new DevExpress.XtraEditors.TextEdit();
             zamanlayici = new System.Windows.Forms.Timer(components);
-            ((System.ComponentModel.ISupportInitialize)prgCevaplanan.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtSoru.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)rgSecenekler.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
+            pnlUst.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAlt).BeginInit();
+            pnlAlt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlSag).BeginInit();
+            pnlSag.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)cevapKagidi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)soruKagidi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCevap).BeginInit();
+            pnlCevap.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtCevap.Properties).BeginInit();
             SuspendLayout();
             // 
+            // pnlUst
+            // 
+            pnlUst.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlUst.Controls.Add(lblBaslik);
+            pnlUst.Controls.Add(lblOgrenci);
+            pnlUst.Controls.Add(lblKalan);
+            pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
+            pnlUst.Location = new System.Drawing.Point(0, 0);
+            pnlUst.Name = "pnlUst";
+            pnlUst.Size = new System.Drawing.Size(1120, 92);
+            pnlUst.TabIndex = 0;
+            // 
             // lblBaslik
             // 
-            lblBaslik.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 13F);
+            lblBaslik.Appearance.Font = new System.Drawing.Font("Bahnschrift SemiBold", 17F);
             lblBaslik.Appearance.Options.UseFont = true;
-            lblBaslik.Location = new System.Drawing.Point(24, 18);
+            lblBaslik.Location = new System.Drawing.Point(28, 20);
             lblBaslik.Name = "lblBaslik";
-            lblBaslik.Size = new System.Drawing.Size(300, 25);
+            lblBaslik.Size = new System.Drawing.Size(300, 28);
             lblBaslik.TabIndex = 0;
             lblBaslik.Text = "Sınav";
             // 
+            // lblOgrenci
+            // 
+            lblOgrenci.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblOgrenci.Appearance.Options.UseForeColor = true;
+            lblOgrenci.Location = new System.Drawing.Point(29, 54);
+            lblOgrenci.Name = "lblOgrenci";
+            lblOgrenci.Size = new System.Drawing.Size(300, 17);
+            lblOgrenci.TabIndex = 1;
+            lblOgrenci.Text = "Öğrenci";
+            // 
             // lblKalan
             // 
-            lblKalan.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 13F);
+            lblKalan.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            lblKalan.Appearance.Font = new System.Drawing.Font("Bahnschrift SemiBold", 28F);
+            lblKalan.Appearance.ForeColor = System.Drawing.Color.FromArgb(27, 58, 176);
             lblKalan.Appearance.Options.UseFont = true;
+            lblKalan.Appearance.Options.UseForeColor = true;
             lblKalan.Appearance.Options.UseTextOptions = true;
             lblKalan.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             lblKalan.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblKalan.Location = new System.Drawing.Point(716, 18);
+            lblKalan.Location = new System.Drawing.Point(912, 20);
             lblKalan.Name = "lblKalan";
-            lblKalan.Size = new System.Drawing.Size(100, 25);
-            lblKalan.TabIndex = 1;
+            lblKalan.Size = new System.Drawing.Size(180, 46);
+            lblKalan.TabIndex = 2;
             lblKalan.Text = "00:00";
             // 
-            // prgCevaplanan
+            // pnlAlt
             // 
-            prgCevaplanan.Location = new System.Drawing.Point(24, 52);
-            prgCevaplanan.Name = "prgCevaplanan";
-            prgCevaplanan.Properties.DisplayFormat.FormatString = "{0} soru cevaplandı";
-            prgCevaplanan.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Custom;
-            prgCevaplanan.Properties.PercentView = false;
-            prgCevaplanan.Properties.ShowTitle = true;
-            prgCevaplanan.Size = new System.Drawing.Size(792, 24);
-            prgCevaplanan.TabIndex = 2;
-            // 
-            // lblSoruNo
-            // 
-            lblSoruNo.Appearance.ForeColor = System.Drawing.Color.FromArgb(95, 107, 122);
-            lblSoruNo.Appearance.Options.UseForeColor = true;
-            lblSoruNo.Location = new System.Drawing.Point(24, 90);
-            lblSoruNo.Name = "lblSoruNo";
-            lblSoruNo.Size = new System.Drawing.Size(300, 17);
-            lblSoruNo.TabIndex = 3;
-            lblSoruNo.Text = "Soru 1";
-            // 
-            // txtSoru
-            // 
-            txtSoru.Location = new System.Drawing.Point(24, 114);
-            txtSoru.Name = "txtSoru";
-            txtSoru.Properties.AllowFocused = false;
-            txtSoru.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
-            txtSoru.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12.5F);
-            txtSoru.Properties.Appearance.Options.UseBackColor = true;
-            txtSoru.Properties.Appearance.Options.UseFont = true;
-            txtSoru.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            txtSoru.Properties.ReadOnly = true;
-            txtSoru.Properties.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            txtSoru.Size = new System.Drawing.Size(792, 120);
-            txtSoru.TabIndex = 4;
-            txtSoru.TabStop = false;
-            // 
-            // rgSecenekler
-            // 
-            rgSecenekler.Location = new System.Drawing.Point(24, 244);
-            rgSecenekler.Name = "rgSecenekler";
-            rgSecenekler.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
-            rgSecenekler.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
-            rgSecenekler.Properties.Appearance.Options.UseBackColor = true;
-            rgSecenekler.Properties.Appearance.Options.UseFont = true;
-            rgSecenekler.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            rgSecenekler.Properties.Columns = 1;
-            rgSecenekler.Size = new System.Drawing.Size(792, 190);
-            rgSecenekler.TabIndex = 5;
-            rgSecenekler.SelectedIndexChanged += rgSecenekler_SelectedIndexChanged;
-            // 
-            // txtCevap
-            // 
-            txtCevap.Location = new System.Drawing.Point(24, 250);
-            txtCevap.Name = "txtCevap";
-            txtCevap.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
-            txtCevap.Properties.Appearance.Options.UseFont = true;
-            txtCevap.Properties.NullValuePrompt = "Cevabınızı yazın";
-            txtCevap.Size = new System.Drawing.Size(420, 34);
-            txtCevap.TabIndex = 6;
-            txtCevap.EditValueChanged += txtCevap_EditValueChanged;
+            pnlAlt.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAlt.Controls.Add(btnGeri);
+            pnlAlt.Controls.Add(btnIleri);
+            pnlAlt.Controls.Add(lblKlavye);
+            pnlAlt.Controls.Add(btnBitir);
+            pnlAlt.Dock = System.Windows.Forms.DockStyle.Bottom;
+            pnlAlt.Location = new System.Drawing.Point(0, 652);
+            pnlAlt.Name = "pnlAlt";
+            pnlAlt.Size = new System.Drawing.Size(1120, 68);
+            pnlAlt.TabIndex = 1;
             // 
             // btnGeri
             // 
-            btnGeri.Location = new System.Drawing.Point(24, 452);
+            btnGeri.Location = new System.Drawing.Point(28, 12);
             btnGeri.Name = "btnGeri";
-            btnGeri.Size = new System.Drawing.Size(124, 36);
-            btnGeri.TabIndex = 7;
+            btnGeri.Size = new System.Drawing.Size(115, 38);
+            btnGeri.TabIndex = 0;
             btnGeri.Text = "Önceki";
             btnGeri.Click += btnGeri_Click;
             // 
             // btnIleri
             // 
-            btnIleri.Location = new System.Drawing.Point(156, 452);
+            btnIleri.Location = new System.Drawing.Point(151, 12);
             btnIleri.Name = "btnIleri";
-            btnIleri.Size = new System.Drawing.Size(124, 36);
-            btnIleri.TabIndex = 8;
+            btnIleri.Size = new System.Drawing.Size(125, 38);
+            btnIleri.TabIndex = 1;
             btnIleri.Text = "Sonraki";
             btnIleri.Click += btnIleri_Click;
             // 
+            // lblKlavye
+            // 
+            lblKlavye.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblKlavye.Appearance.Options.UseForeColor = true;
+            lblKlavye.Location = new System.Drawing.Point(294, 23);
+            lblKlavye.Name = "lblKlavye";
+            lblKlavye.Size = new System.Drawing.Size(380, 17);
+            lblKlavye.TabIndex = 2;
+            lblKlavye.Text = "Klavye: harf tuşu şıkkı işaretler, ok tuşları soru değiştirir.";
+            // 
             // btnBitir
             // 
-            btnBitir.Location = new System.Drawing.Point(672, 452);
+            btnBitir.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            btnBitir.Location = new System.Drawing.Point(777, 12);
             btnBitir.Name = "btnBitir";
-            btnBitir.Size = new System.Drawing.Size(144, 36);
-            btnBitir.TabIndex = 9;
+            btnBitir.Size = new System.Drawing.Size(315, 38);
+            btnBitir.TabIndex = 3;
             btnBitir.Text = "Sınavı bitir";
             btnBitir.Click += btnBitir_Click;
+            // 
+            // pnlSag
+            // 
+            pnlSag.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSag.Controls.Add(cevapKagidi);
+            pnlSag.Dock = System.Windows.Forms.DockStyle.Right;
+            pnlSag.Location = new System.Drawing.Point(777, 92);
+            pnlSag.Name = "pnlSag";
+            pnlSag.Size = new System.Drawing.Size(343, 560);
+            pnlSag.TabIndex = 2;
+            pnlSag.Padding = new System.Windows.Forms.Padding(0, 0, 28, 8);
+            // 
+            // cevapKagidi
+            // 
+            cevapKagidi.Dock = System.Windows.Forms.DockStyle.Fill;
+            cevapKagidi.Location = new System.Drawing.Point(0, 0);
+            cevapKagidi.Name = "cevapKagidi";
+            cevapKagidi.Size = new System.Drawing.Size(315, 552);
+            cevapKagidi.TabIndex = 0;
+            cevapKagidi.AutoScroll = true;
+            cevapKagidi.ElementMouseClick += kagit_ElementMouseClick;
+            // 
+            // pnlOrta
+            // 
+            pnlOrta.Controls.Add(pnlCevap);
+            pnlOrta.Controls.Add(soruKagidi);
+            pnlOrta.Dock = System.Windows.Forms.DockStyle.Fill;
+            pnlOrta.Location = new System.Drawing.Point(0, 92);
+            pnlOrta.Name = "pnlOrta";
+            pnlOrta.Size = new System.Drawing.Size(777, 560);
+            pnlOrta.TabIndex = 3;
+            pnlOrta.Padding = new System.Windows.Forms.Padding(28, 0, 18, 0);
+            pnlOrta.SizeChanged += pnlOrta_SizeChanged;
+            // 
+            // soruKagidi
+            // 
+            soruKagidi.Dock = System.Windows.Forms.DockStyle.Top;
+            soruKagidi.Location = new System.Drawing.Point(28, 0);
+            soruKagidi.Name = "soruKagidi";
+            soruKagidi.Size = new System.Drawing.Size(731, 400);
+            soruKagidi.TabIndex = 0;
+            soruKagidi.ElementMouseClick += kagit_ElementMouseClick;
+            // 
+            // pnlCevap
+            // 
+            pnlCevap.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCevap.Controls.Add(lblCevap);
+            pnlCevap.Controls.Add(txtCevap);
+            pnlCevap.Dock = System.Windows.Forms.DockStyle.Top;
+            pnlCevap.Location = new System.Drawing.Point(28, 400);
+            pnlCevap.Name = "pnlCevap";
+            pnlCevap.Size = new System.Drawing.Size(731, 96);
+            pnlCevap.TabIndex = 1;
+            pnlCevap.Visible = false;
+            // 
+            // lblCevap
+            // 
+            lblCevap.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblCevap.Appearance.Options.UseForeColor = true;
+            lblCevap.Location = new System.Drawing.Point(2, 14);
+            lblCevap.Name = "lblCevap";
+            lblCevap.Size = new System.Drawing.Size(300, 17);
+            lblCevap.TabIndex = 0;
+            lblCevap.Text = "Cevabını yaz (büyük küçük harf fark etmez)";
+            // 
+            // txtCevap
+            // 
+            txtCevap.Location = new System.Drawing.Point(0, 40);
+            txtCevap.Name = "txtCevap";
+            txtCevap.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 14F);
+            txtCevap.Properties.Appearance.Options.UseFont = true;
+            txtCevap.Size = new System.Drawing.Size(460, 40);
+            txtCevap.TabIndex = 1;
+            txtCevap.EditValueChanged += txtCevap_EditValueChanged;
             // 
             // zamanlayici
             // 
@@ -157,27 +231,32 @@ namespace SoruBankasi.Arayuz.Formlar
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             AcceptButton = btnIleri;
-            ClientSize = new System.Drawing.Size(840, 506);
-            Controls.Add(lblBaslik);
-            Controls.Add(lblKalan);
-            Controls.Add(prgCevaplanan);
-            Controls.Add(lblSoruNo);
-            Controls.Add(txtSoru);
-            Controls.Add(rgSecenekler);
-            Controls.Add(txtCevap);
-            Controls.Add(btnGeri);
-            Controls.Add(btnIleri);
-            Controls.Add(btnBitir);
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            ClientSize = new System.Drawing.Size(1120, 720);
+            Controls.Add(pnlOrta);
+            Controls.Add(pnlSag);
+            Controls.Add(pnlAlt);
+            Controls.Add(pnlUst);
             IconOptions.ShowIcon = false;
-            MaximizeBox = false;
             MinimizeBox = false;
+            MinimumSize = new System.Drawing.Size(900, 600);
             Name = "SinavCozForm";
+            ShowInTaskbar = false;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Sınav";
-            ((System.ComponentModel.ISupportInitialize)prgCevaplanan.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtSoru.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)rgSecenekler.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
+            pnlUst.ResumeLayout(false);
+            pnlUst.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAlt).EndInit();
+            pnlAlt.ResumeLayout(false);
+            pnlAlt.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlSag).EndInit();
+            pnlSag.ResumeLayout(false);
+            pnlSag.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)cevapKagidi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)soruKagidi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCevap).EndInit();
+            pnlCevap.ResumeLayout(false);
+            pnlCevap.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)txtCevap.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -185,16 +264,22 @@ namespace SoruBankasi.Arayuz.Formlar
 
         #endregion
 
+        private DevExpress.XtraEditors.PanelControl pnlUst;
         private DevExpress.XtraEditors.LabelControl lblBaslik;
+        private DevExpress.XtraEditors.LabelControl lblOgrenci;
         private DevExpress.XtraEditors.LabelControl lblKalan;
-        private DevExpress.XtraEditors.ProgressBarControl prgCevaplanan;
-        private DevExpress.XtraEditors.LabelControl lblSoruNo;
-        private DevExpress.XtraEditors.MemoEdit txtSoru;
-        private DevExpress.XtraEditors.RadioGroup rgSecenekler;
-        private DevExpress.XtraEditors.TextEdit txtCevap;
+        private DevExpress.XtraEditors.PanelControl pnlAlt;
         private DevExpress.XtraEditors.SimpleButton btnGeri;
         private DevExpress.XtraEditors.SimpleButton btnIleri;
+        private DevExpress.XtraEditors.LabelControl lblKlavye;
         private DevExpress.XtraEditors.SimpleButton btnBitir;
+        private DevExpress.XtraEditors.PanelControl pnlSag;
+        private DevExpress.XtraEditors.HtmlContentControl cevapKagidi;
+        private DevExpress.XtraEditors.XtraScrollableControl pnlOrta;
+        private DevExpress.XtraEditors.HtmlContentControl soruKagidi;
+        private DevExpress.XtraEditors.PanelControl pnlCevap;
+        private DevExpress.XtraEditors.LabelControl lblCevap;
+        private DevExpress.XtraEditors.TextEdit txtCevap;
         private System.Windows.Forms.Timer zamanlayici;
     }
 }

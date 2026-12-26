@@ -17,9 +17,6 @@ public class SayfaTabani : XtraUserControl
 
     protected UygulamaServisleri Servisler { get; } = null!;
 
-    /// <summary>Ana formun üst şeridinde görünen ad.</summary>
-    public virtual string Baslik => "";
-
     /// <summary>Sayfa her açıldığında çağrılır; türeyen sayfa verisini burada yükler.</summary>
     public virtual void Yenile() { }
 }

@@ -17,7 +17,7 @@ namespace SoruBankasi.Arayuz.Formlar
 
         private void InitializeComponent()
         {
-            lblTur = new DevExpress.XtraEditors.LabelControl();
+            lblForm = new DevExpress.XtraEditors.LabelControl();
             rgTur = new DevExpress.XtraEditors.RadioGroup();
             lblMetin = new DevExpress.XtraEditors.LabelControl();
             txtMetin = new DevExpress.XtraEditors.MemoEdit();
@@ -47,6 +47,8 @@ namespace SoruBankasi.Arayuz.Formlar
             pnlBosluk = new DevExpress.XtraEditors.PanelControl();
             txtCevap = new DevExpress.XtraEditors.TextEdit();
             lblIpucu = new DevExpress.XtraEditors.LabelControl();
+            lblOnizleme = new DevExpress.XtraEditors.LabelControl();
+            kart = new DevExpress.XtraEditors.HtmlContentControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnVazgec = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)rgTur.Properties).BeginInit();
@@ -73,33 +75,38 @@ namespace SoruBankasi.Arayuz.Formlar
             ((System.ComponentModel.ISupportInitialize)pnlBosluk).BeginInit();
             pnlBosluk.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtCevap.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)kart).BeginInit();
             SuspendLayout();
             // 
-            // lblTur
+            // lblForm
             // 
-            lblTur.Location = new System.Drawing.Point(24, 27);
-            lblTur.Name = "lblTur";
-            lblTur.Size = new System.Drawing.Size(60, 17);
-            lblTur.TabIndex = 0;
-            lblTur.Text = "Soru türü";
+            lblForm.Appearance.Font = new System.Drawing.Font("Bahnschrift SemiBold", 17F);
+            lblForm.Appearance.Options.UseFont = true;
+            lblForm.Location = new System.Drawing.Point(28, 18);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new System.Drawing.Size(300, 28);
+            lblForm.TabIndex = 0;
+            lblForm.Text = "Yeni soru";
             // 
             // rgTur
             // 
             rgTur.EditValue = 0;
-            rgTur.Location = new System.Drawing.Point(130, 18);
+            rgTur.Location = new System.Drawing.Point(22, 56);
             rgTur.Name = "rgTur";
             rgTur.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             rgTur.Properties.Appearance.Options.UseBackColor = true;
             rgTur.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             rgTur.Properties.Columns = 3;
             rgTur.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] { new DevExpress.XtraEditors.Controls.RadioGroupItem(0, "Çoktan seçmeli"), new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Doğru / Yanlış"), new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Boşluk doldurma") });
-            rgTur.Size = new System.Drawing.Size(590, 36);
+            rgTur.Size = new System.Drawing.Size(590, 34);
             rgTur.TabIndex = 1;
             rgTur.SelectedIndexChanged += rgTur_SelectedIndexChanged;
             // 
             // lblMetin
             // 
-            lblMetin.Location = new System.Drawing.Point(24, 66);
+            lblMetin.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblMetin.Appearance.Options.UseForeColor = true;
+            lblMetin.Location = new System.Drawing.Point(28, 98);
             lblMetin.Name = "lblMetin";
             lblMetin.Size = new System.Drawing.Size(60, 17);
             lblMetin.TabIndex = 2;
@@ -107,14 +114,20 @@ namespace SoruBankasi.Arayuz.Formlar
             // 
             // txtMetin
             // 
-            txtMetin.Location = new System.Drawing.Point(130, 62);
+            txtMetin.Location = new System.Drawing.Point(28, 118);
             txtMetin.Name = "txtMetin";
-            txtMetin.Size = new System.Drawing.Size(590, 110);
+            txtMetin.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
+            txtMetin.Properties.Appearance.Options.UseFont = true;
+            txtMetin.Properties.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            txtMetin.Size = new System.Drawing.Size(580, 88);
             txtMetin.TabIndex = 3;
+            txtMetin.EditValueChanged += alan_EditValueChanged;
             // 
             // lblKonu
             // 
-            lblKonu.Location = new System.Drawing.Point(24, 191);
+            lblKonu.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblKonu.Appearance.Options.UseForeColor = true;
+            lblKonu.Location = new System.Drawing.Point(28, 216);
             lblKonu.Name = "lblKonu";
             lblKonu.Size = new System.Drawing.Size(60, 17);
             lblKonu.TabIndex = 4;
@@ -122,7 +135,7 @@ namespace SoruBankasi.Arayuz.Formlar
             // 
             // cmbKonu
             // 
-            cmbKonu.Location = new System.Drawing.Point(130, 186);
+            cmbKonu.Location = new System.Drawing.Point(28, 236);
             cmbKonu.Name = "cmbKonu";
             cmbKonu.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbKonu.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Ad", "Konu"), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("DersAdi", "Ders") });
@@ -131,44 +144,47 @@ namespace SoruBankasi.Arayuz.Formlar
             cmbKonu.Properties.PopupSizeable = false;
             cmbKonu.Properties.ShowFooter = false;
             cmbKonu.Properties.ValueMember = "Id";
-            cmbKonu.Size = new System.Drawing.Size(390, 28);
+            cmbKonu.Size = new System.Drawing.Size(400, 30);
             cmbKonu.TabIndex = 5;
+            cmbKonu.EditValueChanged += alan_EditValueChanged;
             // 
             // btnOner
             // 
-            btnOner.Location = new System.Drawing.Point(532, 184);
+            btnOner.Location = new System.Drawing.Point(440, 234);
             btnOner.Name = "btnOner";
-            btnOner.Size = new System.Drawing.Size(188, 32);
+            btnOner.Size = new System.Drawing.Size(168, 34);
             btnOner.TabIndex = 6;
             btnOner.Text = "Konuyu öner";
             btnOner.Click += btnOner_Click;
             // 
             // lblOneri
             // 
-            lblOneri.Appearance.ForeColor = System.Drawing.Color.FromArgb(95, 107, 122);
+            lblOneri.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
             lblOneri.Appearance.Options.UseForeColor = true;
-            lblOneri.Location = new System.Drawing.Point(130, 226);
+            lblOneri.Location = new System.Drawing.Point(28, 276);
             lblOneri.Name = "lblOneri";
-            lblOneri.Size = new System.Drawing.Size(590, 17);
+            lblOneri.Size = new System.Drawing.Size(580, 17);
             lblOneri.TabIndex = 7;
             lblOneri.Text = "Yapay zeka, soru metnine bakıp en olası üç konuyu önerir.";
             // 
             // rgOneri
             // 
-            rgOneri.Location = new System.Drawing.Point(130, 218);
+            rgOneri.Location = new System.Drawing.Point(22, 270);
             rgOneri.Name = "rgOneri";
             rgOneri.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             rgOneri.Properties.Appearance.Options.UseBackColor = true;
             rgOneri.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             rgOneri.Properties.Columns = 1;
-            rgOneri.Size = new System.Drawing.Size(590, 78);
+            rgOneri.Size = new System.Drawing.Size(590, 74);
             rgOneri.TabIndex = 8;
             rgOneri.Visible = false;
             rgOneri.SelectedIndexChanged += rgOneri_SelectedIndexChanged;
             // 
             // lblZorluk
             // 
-            lblZorluk.Location = new System.Drawing.Point(24, 309);
+            lblZorluk.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblZorluk.Appearance.Options.UseForeColor = true;
+            lblZorluk.Location = new System.Drawing.Point(28, 350);
             lblZorluk.Name = "lblZorluk";
             lblZorluk.Size = new System.Drawing.Size(60, 17);
             lblZorluk.TabIndex = 9;
@@ -176,15 +192,18 @@ namespace SoruBankasi.Arayuz.Formlar
             // 
             // cmbZorluk
             // 
-            cmbZorluk.Location = new System.Drawing.Point(130, 304);
+            cmbZorluk.Location = new System.Drawing.Point(28, 370);
             cmbZorluk.Name = "cmbZorluk";
             cmbZorluk.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbZorluk.Size = new System.Drawing.Size(150, 28);
+            cmbZorluk.Size = new System.Drawing.Size(190, 30);
             cmbZorluk.TabIndex = 10;
+            cmbZorluk.EditValueChanged += alan_EditValueChanged;
             // 
             // lblPuan
             // 
-            lblPuan.Location = new System.Drawing.Point(312, 309);
+            lblPuan.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblPuan.Appearance.Options.UseForeColor = true;
+            lblPuan.Location = new System.Drawing.Point(232, 350);
             lblPuan.Name = "lblPuan";
             lblPuan.Size = new System.Drawing.Size(60, 17);
             lblPuan.TabIndex = 11;
@@ -193,23 +212,26 @@ namespace SoruBankasi.Arayuz.Formlar
             // spnPuan
             // 
             spnPuan.EditValue = new decimal(new int[] { 10, 0, 0, 0 });
-            spnPuan.Location = new System.Drawing.Point(360, 304);
+            spnPuan.Location = new System.Drawing.Point(232, 370);
             spnPuan.Name = "spnPuan";
             spnPuan.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             spnPuan.Properties.IsFloatValue = false;
             spnPuan.Properties.MaskSettings.Set("mask", "N00");
             spnPuan.Properties.MaxValue = new decimal(new int[] { 100, 0, 0, 0 });
             spnPuan.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 0 });
-            spnPuan.Size = new System.Drawing.Size(90, 28);
+            spnPuan.Size = new System.Drawing.Size(100, 30);
             spnPuan.TabIndex = 12;
+            spnPuan.EditValueChanged += alan_EditValueChanged;
             // 
             // lblCevap
             // 
-            lblCevap.Location = new System.Drawing.Point(24, 354);
+            lblCevap.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblCevap.Appearance.Options.UseForeColor = true;
+            lblCevap.Location = new System.Drawing.Point(28, 412);
             lblCevap.Name = "lblCevap";
             lblCevap.Size = new System.Drawing.Size(60, 17);
             lblCevap.TabIndex = 13;
-            lblCevap.Text = "Cevap";
+            lblCevap.Text = "Cevap (doğru olanı işaretle)";
             // 
             // pnlCoktanSecmeli
             // 
@@ -224,9 +246,9 @@ namespace SoruBankasi.Arayuz.Formlar
             pnlCoktanSecmeli.Controls.Add(txtD);
             pnlCoktanSecmeli.Controls.Add(chkE);
             pnlCoktanSecmeli.Controls.Add(txtE);
-            pnlCoktanSecmeli.Location = new System.Drawing.Point(130, 346);
+            pnlCoktanSecmeli.Location = new System.Drawing.Point(28, 432);
             pnlCoktanSecmeli.Name = "pnlCoktanSecmeli";
-            pnlCoktanSecmeli.Size = new System.Drawing.Size(590, 194);
+            pnlCoktanSecmeli.Size = new System.Drawing.Size(580, 194);
             pnlCoktanSecmeli.TabIndex = 14;
             // 
             // chkA
@@ -239,13 +261,15 @@ namespace SoruBankasi.Arayuz.Formlar
             chkA.Size = new System.Drawing.Size(48, 24);
             chkA.TabIndex = 0;
             chkA.TabStop = false;
+            chkA.EditValueChanged += alan_EditValueChanged;
             // 
             // txtA
             // 
-            txtA.Location = new System.Drawing.Point(52, 2);
+            txtA.Location = new System.Drawing.Point(52, 1);
             txtA.Name = "txtA";
-            txtA.Size = new System.Drawing.Size(538, 28);
+            txtA.Size = new System.Drawing.Size(528, 30);
             txtA.TabIndex = 1;
+            txtA.EditValueChanged += alan_EditValueChanged;
             // 
             // chkB
             // 
@@ -257,13 +281,15 @@ namespace SoruBankasi.Arayuz.Formlar
             chkB.Size = new System.Drawing.Size(48, 24);
             chkB.TabIndex = 2;
             chkB.TabStop = false;
+            chkB.EditValueChanged += alan_EditValueChanged;
             // 
             // txtB
             // 
-            txtB.Location = new System.Drawing.Point(52, 40);
+            txtB.Location = new System.Drawing.Point(52, 39);
             txtB.Name = "txtB";
-            txtB.Size = new System.Drawing.Size(538, 28);
+            txtB.Size = new System.Drawing.Size(528, 30);
             txtB.TabIndex = 3;
+            txtB.EditValueChanged += alan_EditValueChanged;
             // 
             // chkC
             // 
@@ -275,13 +301,15 @@ namespace SoruBankasi.Arayuz.Formlar
             chkC.Size = new System.Drawing.Size(48, 24);
             chkC.TabIndex = 4;
             chkC.TabStop = false;
+            chkC.EditValueChanged += alan_EditValueChanged;
             // 
             // txtC
             // 
-            txtC.Location = new System.Drawing.Point(52, 78);
+            txtC.Location = new System.Drawing.Point(52, 77);
             txtC.Name = "txtC";
-            txtC.Size = new System.Drawing.Size(538, 28);
+            txtC.Size = new System.Drawing.Size(528, 30);
             txtC.TabIndex = 5;
+            txtC.EditValueChanged += alan_EditValueChanged;
             // 
             // chkD
             // 
@@ -293,13 +321,15 @@ namespace SoruBankasi.Arayuz.Formlar
             chkD.Size = new System.Drawing.Size(48, 24);
             chkD.TabIndex = 6;
             chkD.TabStop = false;
+            chkD.EditValueChanged += alan_EditValueChanged;
             // 
             // txtD
             // 
-            txtD.Location = new System.Drawing.Point(52, 116);
+            txtD.Location = new System.Drawing.Point(52, 115);
             txtD.Name = "txtD";
-            txtD.Size = new System.Drawing.Size(538, 28);
+            txtD.Size = new System.Drawing.Size(528, 30);
             txtD.TabIndex = 7;
+            txtD.EditValueChanged += alan_EditValueChanged;
             // 
             // chkE
             // 
@@ -311,27 +341,29 @@ namespace SoruBankasi.Arayuz.Formlar
             chkE.Size = new System.Drawing.Size(48, 24);
             chkE.TabIndex = 8;
             chkE.TabStop = false;
+            chkE.EditValueChanged += alan_EditValueChanged;
             // 
             // txtE
             // 
-            txtE.Location = new System.Drawing.Point(52, 154);
+            txtE.Location = new System.Drawing.Point(52, 153);
             txtE.Name = "txtE";
-            txtE.Size = new System.Drawing.Size(538, 28);
+            txtE.Size = new System.Drawing.Size(528, 30);
             txtE.TabIndex = 9;
+            txtE.EditValueChanged += alan_EditValueChanged;
             // 
             // pnlDogruYanlis
             // 
             pnlDogruYanlis.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlDogruYanlis.Controls.Add(rgIfade);
-            pnlDogruYanlis.Location = new System.Drawing.Point(130, 346);
+            pnlDogruYanlis.Location = new System.Drawing.Point(28, 432);
             pnlDogruYanlis.Name = "pnlDogruYanlis";
-            pnlDogruYanlis.Size = new System.Drawing.Size(590, 194);
+            pnlDogruYanlis.Size = new System.Drawing.Size(580, 194);
             pnlDogruYanlis.TabIndex = 15;
             // 
             // rgIfade
             // 
             rgIfade.EditValue = true;
-            rgIfade.Location = new System.Drawing.Point(0, 2);
+            rgIfade.Location = new System.Drawing.Point(-6, 2);
             rgIfade.Name = "rgIfade";
             rgIfade.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             rgIfade.Properties.Appearance.Options.UseBackColor = true;
@@ -340,48 +372,73 @@ namespace SoruBankasi.Arayuz.Formlar
             rgIfade.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] { new DevExpress.XtraEditors.Controls.RadioGroupItem(true, "İfade doğru"), new DevExpress.XtraEditors.Controls.RadioGroupItem(false, "İfade yanlış") });
             rgIfade.Size = new System.Drawing.Size(320, 32);
             rgIfade.TabIndex = 0;
+            rgIfade.EditValueChanged += alan_EditValueChanged;
             // 
             // pnlBosluk
             // 
             pnlBosluk.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlBosluk.Controls.Add(txtCevap);
             pnlBosluk.Controls.Add(lblIpucu);
-            pnlBosluk.Location = new System.Drawing.Point(130, 346);
+            pnlBosluk.Location = new System.Drawing.Point(28, 432);
             pnlBosluk.Name = "pnlBosluk";
-            pnlBosluk.Size = new System.Drawing.Size(590, 194);
+            pnlBosluk.Size = new System.Drawing.Size(580, 194);
             pnlBosluk.TabIndex = 16;
             // 
             // txtCevap
             // 
             txtCevap.Location = new System.Drawing.Point(0, 2);
             txtCevap.Name = "txtCevap";
-            txtCevap.Size = new System.Drawing.Size(320, 28);
+            txtCevap.Size = new System.Drawing.Size(320, 30);
             txtCevap.TabIndex = 0;
+            txtCevap.EditValueChanged += alan_EditValueChanged;
             // 
             // lblIpucu
             // 
-            lblIpucu.Location = new System.Drawing.Point(0, 40);
+            lblIpucu.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblIpucu.Appearance.Options.UseForeColor = true;
+            lblIpucu.Location = new System.Drawing.Point(0, 42);
             lblIpucu.Name = "lblIpucu";
             lblIpucu.Size = new System.Drawing.Size(420, 17);
             lblIpucu.TabIndex = 1;
             lblIpucu.Text = "Büyük küçük harf fark etmez. Tek harflik yazım hatasına yarım puan verilir.";
             // 
+            // lblOnizleme
+            // 
+            lblOnizleme.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblOnizleme.Appearance.Options.UseForeColor = true;
+            lblOnizleme.Location = new System.Drawing.Point(636, 62);
+            lblOnizleme.Name = "lblOnizleme";
+            lblOnizleme.Size = new System.Drawing.Size(60, 17);
+            lblOnizleme.TabIndex = 17;
+            lblOnizleme.Text = "Sorunun kartı (yazdıkça değişir)";
+            // 
+            // kart
+            // 
+            kart.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            kart.Location = new System.Drawing.Point(636, 86);
+            kart.Name = "kart";
+            kart.Size = new System.Drawing.Size(336, 488);
+            kart.TabIndex = 18;
+            kart.AutoScroll = true;
+            // 
             // btnKaydet
             // 
-            btnKaydet.Location = new System.Drawing.Point(478, 556);
+            btnKaydet.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            btnKaydet.Location = new System.Drawing.Point(712, 588);
             btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new System.Drawing.Size(126, 36);
-            btnKaydet.TabIndex = 17;
+            btnKaydet.Size = new System.Drawing.Size(142, 38);
+            btnKaydet.TabIndex = 19;
             btnKaydet.Text = "Kaydet";
             btnKaydet.Click += btnKaydet_Click;
             // 
             // btnVazgec
             // 
+            btnVazgec.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             btnVazgec.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            btnVazgec.Location = new System.Drawing.Point(614, 556);
+            btnVazgec.Location = new System.Drawing.Point(862, 588);
             btnVazgec.Name = "btnVazgec";
-            btnVazgec.Size = new System.Drawing.Size(106, 36);
-            btnVazgec.TabIndex = 18;
+            btnVazgec.Size = new System.Drawing.Size(110, 38);
+            btnVazgec.TabIndex = 20;
             btnVazgec.Text = "Vazgeç";
             // 
             // SoruDuzenleForm
@@ -390,8 +447,8 @@ namespace SoruBankasi.Arayuz.Formlar
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             AcceptButton = btnKaydet;
             CancelButton = btnVazgec;
-            ClientSize = new System.Drawing.Size(744, 608);
-            Controls.Add(lblTur);
+            ClientSize = new System.Drawing.Size(1000, 650);
+            Controls.Add(lblForm);
             Controls.Add(rgTur);
             Controls.Add(lblMetin);
             Controls.Add(txtMetin);
@@ -408,6 +465,8 @@ namespace SoruBankasi.Arayuz.Formlar
             Controls.Add(pnlCoktanSecmeli);
             Controls.Add(pnlDogruYanlis);
             Controls.Add(pnlBosluk);
+            Controls.Add(lblOnizleme);
+            Controls.Add(kart);
             Controls.Add(btnKaydet);
             Controls.Add(btnVazgec);
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -416,7 +475,7 @@ namespace SoruBankasi.Arayuz.Formlar
             MinimizeBox = false;
             Name = "SoruDuzenleForm";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Soru";
+            Text = "Yeni soru";
             ((System.ComponentModel.ISupportInitialize)rgTur.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtMetin.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)cmbKonu.Properties).EndInit();
@@ -444,13 +503,14 @@ namespace SoruBankasi.Arayuz.Formlar
             pnlBosluk.ResumeLayout(false);
             pnlBosluk.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)txtCevap.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kart).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraEditors.LabelControl lblTur;
+        private DevExpress.XtraEditors.LabelControl lblForm;
         private DevExpress.XtraEditors.RadioGroup rgTur;
         private DevExpress.XtraEditors.LabelControl lblMetin;
         private DevExpress.XtraEditors.MemoEdit txtMetin;
@@ -480,6 +540,8 @@ namespace SoruBankasi.Arayuz.Formlar
         private DevExpress.XtraEditors.PanelControl pnlBosluk;
         private DevExpress.XtraEditors.TextEdit txtCevap;
         private DevExpress.XtraEditors.LabelControl lblIpucu;
+        private DevExpress.XtraEditors.LabelControl lblOnizleme;
+        private DevExpress.XtraEditors.HtmlContentControl kart;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnVazgec;
     }

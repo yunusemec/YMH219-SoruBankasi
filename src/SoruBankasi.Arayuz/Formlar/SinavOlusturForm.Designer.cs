@@ -17,11 +17,11 @@ namespace SoruBankasi.Arayuz.Formlar
 
         private void InitializeComponent()
         {
+            lblForm = new DevExpress.XtraEditors.LabelControl();
             lblBaslik = new DevExpress.XtraEditors.LabelControl();
             txtBaslik = new DevExpress.XtraEditors.TextEdit();
             lblSure = new DevExpress.XtraEditors.LabelControl();
             spnSure = new DevExpress.XtraEditors.SpinEdit();
-            grpRastgele = new DevExpress.XtraEditors.GroupControl();
             lblKonular = new DevExpress.XtraEditors.LabelControl();
             cmbKonular = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             lblZorluk = new DevExpress.XtraEditors.LabelControl();
@@ -29,172 +29,201 @@ namespace SoruBankasi.Arayuz.Formlar
             lblAdet = new DevExpress.XtraEditors.LabelControl();
             spnAdet = new DevExpress.XtraEditors.SpinEdit();
             btnSec = new DevExpress.XtraEditors.SimpleButton();
+            lblSorular = new DevExpress.XtraEditors.LabelControl();
+            txtAra = new DevExpress.XtraEditors.SearchControl();
             gridSorular = new DevExpress.XtraGrid.GridControl();
             viewSorular = new DevExpress.XtraGrid.Views.Grid.GridView();
             colMetin = new DevExpress.XtraGrid.Columns.GridColumn();
             memoMetin = new DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit();
             colKonu = new DevExpress.XtraGrid.Columns.GridColumn();
-            colTur = new DevExpress.XtraGrid.Columns.GridColumn();
             colZorluk = new DevExpress.XtraGrid.Columns.GridColumn();
             colPuan = new DevExpress.XtraGrid.Columns.GridColumn();
-            lblSecim = new DevExpress.XtraEditors.LabelControl();
+            ozet = new DevExpress.XtraEditors.HtmlContentControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnVazgec = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)txtBaslik.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)spnSure.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)grpRastgele).BeginInit();
-            grpRastgele.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)cmbKonular.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)cmbZorluk.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)spnAdet.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtAra.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridSorular).BeginInit();
             ((System.ComponentModel.ISupportInitialize)viewSorular).BeginInit();
             ((System.ComponentModel.ISupportInitialize)memoMetin).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ozet).BeginInit();
             SuspendLayout();
+            // 
+            // lblForm
+            // 
+            lblForm.Appearance.Font = new System.Drawing.Font("Bahnschrift SemiBold", 17F);
+            lblForm.Appearance.Options.UseFont = true;
+            lblForm.Location = new System.Drawing.Point(28, 18);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new System.Drawing.Size(300, 28);
+            lblForm.TabIndex = 0;
+            lblForm.Text = "Yeni sınav";
             // 
             // lblBaslik
             // 
-            lblBaslik.Location = new System.Drawing.Point(20, 25);
+            lblBaslik.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblBaslik.Appearance.Options.UseForeColor = true;
+            lblBaslik.Location = new System.Drawing.Point(28, 62);
             lblBaslik.Name = "lblBaslik";
             lblBaslik.Size = new System.Drawing.Size(60, 17);
-            lblBaslik.TabIndex = 0;
+            lblBaslik.TabIndex = 1;
             lblBaslik.Text = "Sınav başlığı";
             // 
             // txtBaslik
             // 
-            txtBaslik.Location = new System.Drawing.Point(120, 20);
+            txtBaslik.Location = new System.Drawing.Point(28, 82);
             txtBaslik.Name = "txtBaslik";
-            txtBaslik.Size = new System.Drawing.Size(480, 28);
-            txtBaslik.TabIndex = 1;
+            txtBaslik.Size = new System.Drawing.Size(520, 30);
+            txtBaslik.TabIndex = 2;
             // 
             // lblSure
             // 
-            lblSure.Location = new System.Drawing.Point(640, 25);
+            lblSure.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblSure.Appearance.Options.UseForeColor = true;
+            lblSure.Location = new System.Drawing.Point(560, 62);
             lblSure.Name = "lblSure";
             lblSure.Size = new System.Drawing.Size(60, 17);
-            lblSure.TabIndex = 2;
-            lblSure.Text = "Süre (dk)";
+            lblSure.TabIndex = 3;
+            lblSure.Text = "Süre (dakika)";
             // 
             // spnSure
             // 
             spnSure.EditValue = new decimal(new int[] { 30, 0, 0, 0 });
-            spnSure.Location = new System.Drawing.Point(710, 20);
+            spnSure.Location = new System.Drawing.Point(560, 82);
             spnSure.Name = "spnSure";
             spnSure.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             spnSure.Properties.IsFloatValue = false;
             spnSure.Properties.MaskSettings.Set("mask", "N00");
             spnSure.Properties.MaxValue = new decimal(new int[] { 300, 0, 0, 0 });
             spnSure.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 0 });
-            spnSure.Size = new System.Drawing.Size(90, 28);
-            spnSure.TabIndex = 3;
-            // 
-            // grpRastgele
-            // 
-            grpRastgele.Controls.Add(lblKonular);
-            grpRastgele.Controls.Add(cmbKonular);
-            grpRastgele.Controls.Add(lblZorluk);
-            grpRastgele.Controls.Add(cmbZorluk);
-            grpRastgele.Controls.Add(lblAdet);
-            grpRastgele.Controls.Add(spnAdet);
-            grpRastgele.Controls.Add(btnSec);
-            grpRastgele.Location = new System.Drawing.Point(20, 62);
-            grpRastgele.Name = "grpRastgele";
-            grpRastgele.Size = new System.Drawing.Size(900, 92);
-            grpRastgele.TabIndex = 4;
-            grpRastgele.Text = "Rastgele soru seç";
+            spnSure.Size = new System.Drawing.Size(110, 30);
+            spnSure.TabIndex = 4;
             // 
             // lblKonular
             // 
-            lblKonular.Location = new System.Drawing.Point(14, 49);
+            lblKonular.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblKonular.Appearance.Options.UseForeColor = true;
+            lblKonular.Location = new System.Drawing.Point(28, 126);
             lblKonular.Name = "lblKonular";
             lblKonular.Size = new System.Drawing.Size(60, 17);
-            lblKonular.TabIndex = 0;
-            lblKonular.Text = "Konular";
+            lblKonular.TabIndex = 5;
+            lblKonular.Text = "Rastgele seçilecek konular";
             // 
             // cmbKonular
             // 
-            cmbKonular.Location = new System.Drawing.Point(72, 44);
+            cmbKonular.Location = new System.Drawing.Point(28, 146);
             cmbKonular.Name = "cmbKonular";
             cmbKonular.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbKonular.Properties.DisplayMember = "Ad";
             cmbKonular.Properties.PopupFormMinSize = new System.Drawing.Size(340, 360);
             cmbKonular.Properties.SelectAllItemCaption = "(Hepsi)";
             cmbKonular.Properties.ValueMember = "Id";
-            cmbKonular.Size = new System.Drawing.Size(300, 28);
-            cmbKonular.TabIndex = 1;
+            cmbKonular.Size = new System.Drawing.Size(240, 30);
+            cmbKonular.TabIndex = 6;
             // 
             // lblZorluk
             // 
-            lblZorluk.Location = new System.Drawing.Point(392, 49);
+            lblZorluk.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblZorluk.Appearance.Options.UseForeColor = true;
+            lblZorluk.Location = new System.Drawing.Point(280, 126);
             lblZorluk.Name = "lblZorluk";
             lblZorluk.Size = new System.Drawing.Size(60, 17);
-            lblZorluk.TabIndex = 2;
+            lblZorluk.TabIndex = 7;
             lblZorluk.Text = "Zorluk";
             // 
             // cmbZorluk
             // 
-            cmbZorluk.Location = new System.Drawing.Point(442, 44);
+            cmbZorluk.Location = new System.Drawing.Point(280, 146);
             cmbZorluk.Name = "cmbZorluk";
             cmbZorluk.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbZorluk.Size = new System.Drawing.Size(120, 28);
-            cmbZorluk.TabIndex = 3;
+            cmbZorluk.Size = new System.Drawing.Size(140, 30);
+            cmbZorluk.TabIndex = 8;
             // 
             // lblAdet
             // 
-            lblAdet.Location = new System.Drawing.Point(582, 49);
+            lblAdet.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblAdet.Appearance.Options.UseForeColor = true;
+            lblAdet.Location = new System.Drawing.Point(432, 126);
             lblAdet.Name = "lblAdet";
             lblAdet.Size = new System.Drawing.Size(60, 17);
-            lblAdet.TabIndex = 4;
+            lblAdet.TabIndex = 9;
             lblAdet.Text = "Soru sayısı";
             // 
             // spnAdet
             // 
             spnAdet.EditValue = new decimal(new int[] { 10, 0, 0, 0 });
-            spnAdet.Location = new System.Drawing.Point(660, 44);
+            spnAdet.Location = new System.Drawing.Point(432, 146);
             spnAdet.Name = "spnAdet";
             spnAdet.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             spnAdet.Properties.IsFloatValue = false;
             spnAdet.Properties.MaskSettings.Set("mask", "N00");
             spnAdet.Properties.MaxValue = new decimal(new int[] { 100, 0, 0, 0 });
             spnAdet.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 0 });
-            spnAdet.Size = new System.Drawing.Size(76, 28);
-            spnAdet.TabIndex = 5;
+            spnAdet.Size = new System.Drawing.Size(80, 30);
+            spnAdet.TabIndex = 10;
             // 
             // btnSec
             // 
-            btnSec.Location = new System.Drawing.Point(752, 42);
+            btnSec.Location = new System.Drawing.Point(524, 144);
             btnSec.Name = "btnSec";
-            btnSec.Size = new System.Drawing.Size(134, 32);
-            btnSec.TabIndex = 6;
+            btnSec.Size = new System.Drawing.Size(146, 34);
+            btnSec.TabIndex = 11;
             btnSec.Text = "Rastgele seç";
             btnSec.Click += btnSec_Click;
             // 
+            // lblSorular
+            // 
+            lblSorular.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblSorular.Appearance.Options.UseForeColor = true;
+            lblSorular.Location = new System.Drawing.Point(28, 190);
+            lblSorular.Name = "lblSorular";
+            lblSorular.Size = new System.Drawing.Size(60, 17);
+            lblSorular.TabIndex = 12;
+            lblSorular.Text = "Sınava girecek soruları işaretle";
+            // 
+            // txtAra
+            // 
+            txtAra.Client = gridSorular;
+            txtAra.Location = new System.Drawing.Point(390, 186);
+            txtAra.Name = "txtAra";
+            txtAra.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            txtAra.Properties.Client = gridSorular;
+            txtAra.Properties.NullValuePrompt = "Sorularda ara";
+            txtAra.Size = new System.Drawing.Size(280, 30);
+            txtAra.TabIndex = 13;
+            // 
             // gridSorular
             // 
-            gridSorular.Location = new System.Drawing.Point(20, 166);
+            gridSorular.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            gridSorular.Location = new System.Drawing.Point(28, 222);
             gridSorular.MainView = viewSorular;
             gridSorular.Name = "gridSorular";
             gridSorular.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { memoMetin });
-            gridSorular.Size = new System.Drawing.Size(900, 414);
-            gridSorular.TabIndex = 5;
+            gridSorular.Size = new System.Drawing.Size(642, 426);
+            gridSorular.TabIndex = 14;
             gridSorular.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewSorular });
             // 
             // viewSorular
             // 
-            viewSorular.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colMetin, colKonu, colTur, colZorluk, colPuan });
+            viewSorular.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colMetin, colKonu, colZorluk, colPuan });
             viewSorular.GridControl = gridSorular;
             viewSorular.Name = "viewSorular";
             viewSorular.OptionsBehavior.Editable = false;
             viewSorular.OptionsCustomization.AllowFilter = false;
             viewSorular.OptionsMenu.EnableColumnMenu = false;
             viewSorular.OptionsSelection.EnableAppearanceFocusedCell = false;
-            viewSorular.OptionsFind.AlwaysVisible = true;
+            viewSorular.OptionsSelection.CheckBoxSelectorColumnWidth = 44;
             viewSorular.OptionsSelection.CheckBoxSelectorField = "Secili";
             viewSorular.OptionsSelection.MultiSelect = true;
             viewSorular.OptionsSelection.MultiSelectMode = DevExpress.XtraGrid.Views.Grid.GridMultiSelectMode.CheckBoxRowSelect;
             viewSorular.OptionsView.RowAutoHeight = true;
             viewSorular.OptionsView.ShowGroupPanel = false;
             viewSorular.OptionsView.ShowIndicator = false;
+            viewSorular.CustomDrawCell += viewSorular_CustomDrawCell;
             viewSorular.SelectionChanged += viewSorular_SelectionChanged;
             // 
             // colMetin
@@ -205,38 +234,34 @@ namespace SoruBankasi.Arayuz.Formlar
             colMetin.Name = "colMetin";
             colMetin.Visible = true;
             colMetin.VisibleIndex = 0;
-            colMetin.Width = 415;
+            colMetin.Width = 310;
             // 
             // memoMetin
             // 
+            memoMetin.Appearance.Options.UseTextOptions = true;
+            memoMetin.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             memoMetin.Name = "memoMetin";
             // 
             // colKonu
             // 
             colKonu.Caption = "Konu";
+            colKonu.ColumnEdit = memoMetin;
             colKonu.FieldName = "Konu";
             colKonu.Name = "colKonu";
             colKonu.Visible = true;
             colKonu.VisibleIndex = 1;
-            colKonu.Width = 195;
-            // 
-            // colTur
-            // 
-            colTur.Caption = "Tür";
-            colTur.FieldName = "Tur";
-            colTur.Name = "colTur";
-            colTur.Visible = true;
-            colTur.VisibleIndex = 2;
-            colTur.Width = 135;
+            colKonu.Width = 150;
             // 
             // colZorluk
             // 
             colZorluk.Caption = "Zorluk";
+            colZorluk.AppearanceHeader.Options.UseTextOptions = true;
+            colZorluk.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             colZorluk.FieldName = "Zorluk";
             colZorluk.Name = "colZorluk";
             colZorluk.Visible = true;
-            colZorluk.VisibleIndex = 3;
-            colZorluk.Width = 70;
+            colZorluk.VisibleIndex = 2;
+            colZorluk.Width = 84;
             // 
             // colPuan
             // 
@@ -246,35 +271,36 @@ namespace SoruBankasi.Arayuz.Formlar
             colPuan.FieldName = "Puan";
             colPuan.Name = "colPuan";
             colPuan.Visible = true;
-            colPuan.VisibleIndex = 4;
-            colPuan.Width = 55;
+            colPuan.VisibleIndex = 3;
+            colPuan.Width = 54;
             // 
-            // lblSecim
+            // ozet
             // 
-            lblSecim.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
-            lblSecim.Appearance.Options.UseFont = true;
-            lblSecim.Location = new System.Drawing.Point(20, 603);
-            lblSecim.Name = "lblSecim";
-            lblSecim.Size = new System.Drawing.Size(300, 20);
-            lblSecim.TabIndex = 6;
-            lblSecim.Text = "Seçilen: 0 soru, 0 puan";
+            ozet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            ozet.Location = new System.Drawing.Point(690, 62);
+            ozet.Name = "ozet";
+            ozet.Size = new System.Drawing.Size(282, 528);
+            ozet.TabIndex = 15;
+            ozet.AutoScroll = true;
             // 
             // btnKaydet
             // 
-            btnKaydet.Location = new System.Drawing.Point(668, 594);
+            btnKaydet.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            btnKaydet.Location = new System.Drawing.Point(690, 610);
             btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new System.Drawing.Size(136, 36);
-            btnKaydet.TabIndex = 7;
+            btnKaydet.Size = new System.Drawing.Size(166, 38);
+            btnKaydet.TabIndex = 16;
             btnKaydet.Text = "Sınavı kaydet";
             btnKaydet.Click += btnKaydet_Click;
             // 
             // btnVazgec
             // 
+            btnVazgec.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             btnVazgec.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            btnVazgec.Location = new System.Drawing.Point(814, 594);
+            btnVazgec.Location = new System.Drawing.Point(864, 610);
             btnVazgec.Name = "btnVazgec";
-            btnVazgec.Size = new System.Drawing.Size(106, 36);
-            btnVazgec.TabIndex = 8;
+            btnVazgec.Size = new System.Drawing.Size(108, 38);
+            btnVazgec.TabIndex = 17;
             btnVazgec.Text = "Vazgeç";
             // 
             // SinavOlusturForm
@@ -282,14 +308,23 @@ namespace SoruBankasi.Arayuz.Formlar
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             CancelButton = btnVazgec;
-            ClientSize = new System.Drawing.Size(940, 646);
+            ClientSize = new System.Drawing.Size(1000, 672);
+            Controls.Add(lblForm);
             Controls.Add(lblBaslik);
             Controls.Add(txtBaslik);
             Controls.Add(lblSure);
             Controls.Add(spnSure);
-            Controls.Add(grpRastgele);
+            Controls.Add(lblKonular);
+            Controls.Add(cmbKonular);
+            Controls.Add(lblZorluk);
+            Controls.Add(cmbZorluk);
+            Controls.Add(lblAdet);
+            Controls.Add(spnAdet);
+            Controls.Add(btnSec);
+            Controls.Add(lblSorular);
+            Controls.Add(txtAra);
             Controls.Add(gridSorular);
-            Controls.Add(lblSecim);
+            Controls.Add(ozet);
             Controls.Add(btnKaydet);
             Controls.Add(btnVazgec);
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -301,26 +336,25 @@ namespace SoruBankasi.Arayuz.Formlar
             Text = "Yeni sınav";
             ((System.ComponentModel.ISupportInitialize)txtBaslik.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)spnSure.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)grpRastgele).EndInit();
-            grpRastgele.ResumeLayout(false);
-            grpRastgele.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)cmbKonular.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)cmbZorluk.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)spnAdet.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtAra.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridSorular).EndInit();
             ((System.ComponentModel.ISupportInitialize)viewSorular).EndInit();
             ((System.ComponentModel.ISupportInitialize)memoMetin).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ozet).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private DevExpress.XtraEditors.LabelControl lblForm;
         private DevExpress.XtraEditors.LabelControl lblBaslik;
         private DevExpress.XtraEditors.TextEdit txtBaslik;
         private DevExpress.XtraEditors.LabelControl lblSure;
         private DevExpress.XtraEditors.SpinEdit spnSure;
-        private DevExpress.XtraEditors.GroupControl grpRastgele;
         private DevExpress.XtraEditors.LabelControl lblKonular;
         private DevExpress.XtraEditors.CheckedComboBoxEdit cmbKonular;
         private DevExpress.XtraEditors.LabelControl lblZorluk;
@@ -328,15 +362,16 @@ namespace SoruBankasi.Arayuz.Formlar
         private DevExpress.XtraEditors.LabelControl lblAdet;
         private DevExpress.XtraEditors.SpinEdit spnAdet;
         private DevExpress.XtraEditors.SimpleButton btnSec;
+        private DevExpress.XtraEditors.LabelControl lblSorular;
+        private DevExpress.XtraEditors.SearchControl txtAra;
         private DevExpress.XtraGrid.GridControl gridSorular;
         private DevExpress.XtraGrid.Views.Grid.GridView viewSorular;
         private DevExpress.XtraGrid.Columns.GridColumn colMetin;
         private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit memoMetin;
         private DevExpress.XtraGrid.Columns.GridColumn colKonu;
-        private DevExpress.XtraGrid.Columns.GridColumn colTur;
         private DevExpress.XtraGrid.Columns.GridColumn colZorluk;
         private DevExpress.XtraGrid.Columns.GridColumn colPuan;
-        private DevExpress.XtraEditors.LabelControl lblSecim;
+        private DevExpress.XtraEditors.HtmlContentControl ozet;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnVazgec;
     }

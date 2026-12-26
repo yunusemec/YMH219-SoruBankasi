@@ -1,40 +1,84 @@
 using System.Diagnostics;
 using System.IO;
+using DevExpress.XtraGrid.Views.Base;
 using SoruBankasi.Arayuz.Formlar;
+using SoruBankasi.Arayuz.Gorunumler;
 using SoruBankasi.Arayuz.Raporlar;
 using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Sayfalar;
 
-/// <summary>Hazırlanan sınavlar: yeni sınav, sınavı çözme ve PDF çıktıları.</summary>
+/// <summary>Hazırlanan sınavlar: solda liste, sağda seçili sınavın kağıdı, çözme ve PDF düğmeleri.</summary>
 public partial class SinavlarSayfasi : SayfaTabani
 {
+    /// <summary>Tablo satırı: sınavın yanında onu kaç kişinin çözdüğü de gösterilir.</summary>
+    private record SinavSatiri(Sinav Sinav, int CozenSayisi)
+    {
+        public int Id => Sinav.Id;
+        public string Baslik => Sinav.Baslik;
+        public int SoruSayisi => Sinav.SoruSayisi;
+        public int SureDakika => Sinav.SureDakika;
+    }
+
     public SinavlarSayfasi(UygulamaServisleri servisler) : base(servisler)
     {
         InitializeComponent();
-        btnYeni.ImageOptions.SvgImage = Simge.Al("ekle");
-        btnCoz.ImageOptions.SvgImage = Simge.Al("coz");
-        btnKagit.ImageOptions.SvgImage = Simge.Al("pdf");
-        btnAnahtar.ImageOptions.SvgImage = Simge.Al("anahtar");
-        btnSil.ImageOptions.SvgImage = Simge.Al("sil");
+        Tema.AnaDugme(btnYeni, "ekle");
+        Tema.Dugme(btnDuzenle, "duzenle");
+        Tema.Dugme(btnSil, "sil");
+        Tema.AnaDugme(btnCoz, "coz");
+        Tema.Dugme(btnKagit, "pdf");
+        Tema.Dugme(btnAnahtar, "anahtar");
+        Tema.Tablo(viewSinavlar);
+        Sablon.Yukle(kagit.HtmlTemplate, "sinav-kagidi");
     }
 
-    public override string Baslik => "Sınavlar";
+    /// <summary>Bir sınav çözülüp puanlanınca oluşur; ana form sonucu Sonuçlar sayfasında açar.</summary>
+    public event EventHandler<SinavSonucu>? SinavCozuldu;
 
-    private Sinav? SeciliSinav => viewSinavlar.GetFocusedRow() as Sinav;
+    private Sinav? SeciliSinav => (viewSinavlar.GetFocusedRow() as SinavSatiri)?.Sinav;
 
     public override void Yenile()
     {
-        int satir = viewSinavlar.FocusedRowHandle;
-        gridSinavlar.DataSource = Servisler.Sinav.Listele();
-        viewSinavlar.FocusedRowHandle = satir;
+        int seciliId = SeciliSinav?.Id ?? 0;
+        List<SinavSonucu> sonuclar = Servisler.Sinav.SonuclariListele();
+        List<SinavSatiri> satirlar = Servisler.Sinav.Listele()
+            .Select(sinav => new SinavSatiri(sinav, sonuclar.Count(s => s.SinavId == sinav.Id)))
+            .ToList();
+
+        gridSinavlar.DataSource = satirlar;
+        lblAciklama.Text = satirlar.Count == 0 ? "Henüz sınav yok. \"Yeni sınav\" ile ilkini hazırlayın." : $"{satirlar.Count} sınav";
+        if (seciliId > 0) SinaviSec(seciliId);
+        KagidiGoster();
     }
 
-    private void btnYeni_Click(object sender, EventArgs e)
+    public void SinaviSec(int sinavId)
+        => viewSinavlar.FocusedRowHandle = viewSinavlar.LocateByValue(nameof(SinavSatiri.Id), sinavId);
+
+    private void KagidiGoster()
     {
-        using var form = new SinavOlusturForm(Servisler);
-        if (form.ShowDialog(this) == DialogResult.OK) Yenile();
+        bolme.Panel2.Enabled = kagit.Visible = SeciliSinav is not null;
+        if (SeciliSinav is Sinav sinav) kagit.DataContext = new SinavKagidi(sinav);
+    }
+
+    private void viewSinavlar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => KagidiGoster();
+
+    private void SinavFormunuAc(Sinav? sinav)
+    {
+        using var form = new SinavOlusturForm(Servisler, sinav);
+        if (form.ShowDialog(this) != DialogResult.OK) return;
+
+        Yenile();
+        SinaviSec(form.KaydedilenSinavId);
+    }
+
+    private void btnYeni_Click(object sender, EventArgs e) => SinavFormunuAc(null);
+
+    private void btnDuzenle_Click(object sender, EventArgs e)
+    {
+        if (SeciliSinav is not Sinav sinav) return;
+        if (Mesaj.Dene(() => Servisler.Sinav.DuzenlemeyiDenetle(sinav))) SinavFormunuAc(sinav);
     }
 
     private void btnCoz_Click(object sender, EventArgs e)
@@ -51,11 +95,10 @@ public partial class SinavlarSayfasi : SayfaTabani
 
         using var form = new SinavCozForm(Servisler, sinav, ad);
         form.ShowDialog(this);
+        if (form.Sonuc is not SinavSonucu sonuc) return;
 
-        if (form.Sonuc is SinavSonucu sonuc)
-            Mesaj.Bilgi($"{(form.SureDoldu ? "Süre doldu" : "Sınav bitti")}, cevaplar kaydedildi.\n\n" +
-                $"Puan: {sonuc.AlinanPuan:0.#} / {sonuc.ToplamPuan}\nNot: {sonuc.Not:0.#}\n\n" +
-                "Cevapların ayrıntısı Sonuçlar sayfasında.");
+        if (form.SureDoldu) Mesaj.Bilgi("Süre doldu. Verilen cevaplar kaydedildi.");
+        SinavCozuldu?.Invoke(this, sonuc);
     }
 
     private void btnKagit_Click(object sender, EventArgs e)

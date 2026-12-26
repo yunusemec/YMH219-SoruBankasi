@@ -17,27 +17,22 @@ namespace SoruBankasi.Arayuz.Sayfalar
 
         private void InitializeComponent()
         {
-            pnlAraclar = new DevExpress.XtraEditors.PanelControl();
+            pnlUst = new DevExpress.XtraEditors.PanelControl();
+            lblBaslik = new DevExpress.XtraEditors.LabelControl();
+            lblAciklama = new DevExpress.XtraEditors.LabelControl();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
-            lblSayi = new DevExpress.XtraEditors.LabelControl();
             bolmeDikey = new DevExpress.XtraEditors.SplitContainerControl();
             bolmeYatay = new DevExpress.XtraEditors.SplitContainerControl();
             gridSonuclar = new DevExpress.XtraGrid.GridControl();
             viewSonuclar = new DevExpress.XtraGrid.Views.Grid.GridView();
             colOgrenci = new DevExpress.XtraGrid.Columns.GridColumn();
             colSinav = new DevExpress.XtraGrid.Columns.GridColumn();
-            colNot = new DevExpress.XtraGrid.Columns.GridColumn();
             colTarih = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridCevaplar = new DevExpress.XtraGrid.GridControl();
-            viewCevaplar = new DevExpress.XtraGrid.Views.Grid.GridView();
-            colSoru = new DevExpress.XtraGrid.Columns.GridColumn();
-            memoMetin = new DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit();
-            colCevap = new DevExpress.XtraGrid.Columns.GridColumn();
-            colDogru = new DevExpress.XtraGrid.Columns.GridColumn();
-            colAlinan = new DevExpress.XtraGrid.Columns.GridColumn();
+            colNot = new DevExpress.XtraGrid.Columns.GridColumn();
             grafik = new DevExpress.XtraCharts.ChartControl();
-            ((System.ComponentModel.ISupportInitialize)pnlAraclar).BeginInit();
-            pnlAraclar.SuspendLayout();
+            kagit = new DevExpress.XtraEditors.HtmlContentControl();
+            ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
+            pnlUst.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bolmeDikey).BeginInit();
             ((System.ComponentModel.ISupportInitialize)bolmeDikey.Panel1).BeginInit();
             bolmeDikey.Panel1.SuspendLayout();
@@ -52,49 +47,61 @@ namespace SoruBankasi.Arayuz.Sayfalar
             bolmeYatay.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gridSonuclar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)viewSonuclar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridCevaplar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)viewCevaplar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)memoMetin).BeginInit();
             ((System.ComponentModel.ISupportInitialize)grafik).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)kagit).BeginInit();
             SuspendLayout();
             // 
-            // pnlAraclar
+            // pnlUst
             // 
-            pnlAraclar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlAraclar.Controls.Add(btnSil);
-            pnlAraclar.Controls.Add(lblSayi);
-            pnlAraclar.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlAraclar.Location = new System.Drawing.Point(0, 0);
-            pnlAraclar.Name = "pnlAraclar";
-            pnlAraclar.Size = new System.Drawing.Size(920, 48);
-            pnlAraclar.TabIndex = 0;
+            pnlUst.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlUst.Controls.Add(lblBaslik);
+            pnlUst.Controls.Add(lblAciklama);
+            pnlUst.Controls.Add(btnSil);
+            pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
+            pnlUst.Location = new System.Drawing.Point(0, 0);
+            pnlUst.Name = "pnlUst";
+            pnlUst.Size = new System.Drawing.Size(992, 72);
+            pnlUst.TabIndex = 0;
+            // 
+            // lblBaslik
+            // 
+            lblBaslik.Appearance.Font = new System.Drawing.Font("Bahnschrift SemiBold", 20F);
+            lblBaslik.Appearance.Options.UseFont = true;
+            lblBaslik.Location = new System.Drawing.Point(0, 0);
+            lblBaslik.Name = "lblBaslik";
+            lblBaslik.Size = new System.Drawing.Size(200, 33);
+            lblBaslik.TabIndex = 0;
+            lblBaslik.Text = "Sonuçlar";
+            // 
+            // lblAciklama
+            // 
+            lblAciklama.Appearance.ForeColor = System.Drawing.Color.FromArgb(92, 100, 122);
+            lblAciklama.Appearance.Options.UseForeColor = true;
+            lblAciklama.Location = new System.Drawing.Point(1, 38);
+            lblAciklama.Name = "lblAciklama";
+            lblAciklama.Size = new System.Drawing.Size(200, 17);
+            lblAciklama.TabIndex = 1;
+            lblAciklama.Text = "";
             // 
             // btnSil
             // 
-            btnSil.Location = new System.Drawing.Point(0, 4);
+            btnSil.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            btnSil.Location = new System.Drawing.Point(867, 8);
             btnSil.Name = "btnSil";
-            btnSil.Size = new System.Drawing.Size(125, 34);
-            btnSil.TabIndex = 0;
+            btnSil.Size = new System.Drawing.Size(125, 38);
+            btnSil.TabIndex = 2;
             btnSil.Text = "Sonucu sil";
             btnSil.Click += btnSil_Click;
-            // 
-            // lblSayi
-            // 
-            lblSayi.Location = new System.Drawing.Point(141, 13);
-            lblSayi.Name = "lblSayi";
-            lblSayi.Size = new System.Drawing.Size(60, 17);
-            lblSayi.TabIndex = 1;
-            lblSayi.Text = "";
             // 
             // bolmeDikey
             // 
             bolmeDikey.Dock = System.Windows.Forms.DockStyle.Fill;
-            bolmeDikey.Location = new System.Drawing.Point(0, 48);
+            bolmeDikey.Location = new System.Drawing.Point(0, 72);
             bolmeDikey.Name = "bolmeDikey";
             bolmeDikey.Panel1.Controls.Add(bolmeYatay);
-            bolmeDikey.Panel2.Controls.Add(grafik);
-            bolmeDikey.Size = new System.Drawing.Size(920, 576);
-            bolmeDikey.SplitterPosition = 530;
+            bolmeDikey.Panel2.Controls.Add(kagit);
+            bolmeDikey.Size = new System.Drawing.Size(992, 642);
+            bolmeDikey.SplitterPosition = 540;
             bolmeDikey.TabIndex = 1;
             // 
             // bolmeYatay
@@ -104,9 +111,9 @@ namespace SoruBankasi.Arayuz.Sayfalar
             bolmeYatay.Location = new System.Drawing.Point(0, 0);
             bolmeYatay.Name = "bolmeYatay";
             bolmeYatay.Panel1.Controls.Add(gridSonuclar);
-            bolmeYatay.Panel2.Controls.Add(gridCevaplar);
-            bolmeYatay.Size = new System.Drawing.Size(560, 576);
-            bolmeYatay.SplitterPosition = 230;
+            bolmeYatay.Panel2.Controls.Add(grafik);
+            bolmeYatay.Size = new System.Drawing.Size(540, 642);
+            bolmeYatay.SplitterPosition = 236;
             bolmeYatay.TabIndex = 0;
             // 
             // gridSonuclar
@@ -115,13 +122,13 @@ namespace SoruBankasi.Arayuz.Sayfalar
             gridSonuclar.Location = new System.Drawing.Point(0, 0);
             gridSonuclar.MainView = viewSonuclar;
             gridSonuclar.Name = "gridSonuclar";
-            gridSonuclar.Size = new System.Drawing.Size(560, 230);
+            gridSonuclar.Size = new System.Drawing.Size(540, 236);
             gridSonuclar.TabIndex = 0;
             gridSonuclar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewSonuclar });
             // 
             // viewSonuclar
             // 
-            viewSonuclar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colOgrenci, colSinav, colNot, colTarih });
+            viewSonuclar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colOgrenci, colSinav, colTarih, colNot });
             viewSonuclar.GridControl = gridSonuclar;
             viewSonuclar.Name = "viewSonuclar";
             viewSonuclar.OptionsBehavior.Editable = false;
@@ -130,6 +137,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             viewSonuclar.OptionsSelection.EnableAppearanceFocusedCell = false;
             viewSonuclar.OptionsView.ShowGroupPanel = false;
             viewSonuclar.OptionsView.ShowIndicator = false;
+            viewSonuclar.CustomDrawCell += viewSonuclar_CustomDrawCell;
             viewSonuclar.FocusedRowChanged += viewSonuclar_FocusedRowChanged;
             // 
             // colOgrenci
@@ -148,20 +156,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             colSinav.Name = "colSinav";
             colSinav.Visible = true;
             colSinav.VisibleIndex = 1;
-            colSinav.Width = 180;
-            // 
-            // colNot
-            // 
-            colNot.Caption = "Not";
-            colNot.AppearanceHeader.Options.UseTextOptions = true;
-            colNot.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
-            colNot.DisplayFormat.FormatString = "0.#";
-            colNot.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            colNot.FieldName = "Not";
-            colNot.Name = "colNot";
-            colNot.Visible = true;
-            colNot.VisibleIndex = 2;
-            colNot.Width = 60;
+            colSinav.Width = 170;
             // 
             // colTarih
             // 
@@ -171,102 +166,55 @@ namespace SoruBankasi.Arayuz.Sayfalar
             colTarih.FieldName = "Tarih";
             colTarih.Name = "colTarih";
             colTarih.Visible = true;
-            colTarih.VisibleIndex = 3;
-            colTarih.Width = 130;
+            colTarih.VisibleIndex = 2;
+            colTarih.Width = 120;
             // 
-            // gridCevaplar
+            // colNot
             // 
-            gridCevaplar.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridCevaplar.Location = new System.Drawing.Point(0, 0);
-            gridCevaplar.MainView = viewCevaplar;
-            gridCevaplar.Name = "gridCevaplar";
-            gridCevaplar.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { memoMetin });
-            gridCevaplar.Size = new System.Drawing.Size(560, 336);
-            gridCevaplar.TabIndex = 0;
-            gridCevaplar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewCevaplar });
-            // 
-            // viewCevaplar
-            // 
-            viewCevaplar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colSoru, colCevap, colDogru, colAlinan });
-            viewCevaplar.GridControl = gridCevaplar;
-            viewCevaplar.Name = "viewCevaplar";
-            viewCevaplar.OptionsBehavior.Editable = false;
-            viewCevaplar.OptionsCustomization.AllowFilter = false;
-            viewCevaplar.OptionsMenu.EnableColumnMenu = false;
-            viewCevaplar.OptionsSelection.EnableAppearanceFocusedCell = false;
-            viewCevaplar.OptionsView.RowAutoHeight = true;
-            viewCevaplar.OptionsView.ShowGroupPanel = false;
-            viewCevaplar.OptionsView.ShowIndicator = false;
-            viewCevaplar.RowCellStyle += viewCevaplar_RowCellStyle;
-            // 
-            // colSoru
-            // 
-            colSoru.Caption = "Soru";
-            colSoru.ColumnEdit = memoMetin;
-            colSoru.FieldName = "Soru.Metin";
-            colSoru.Name = "colSoru";
-            colSoru.Visible = true;
-            colSoru.VisibleIndex = 0;
-            colSoru.Width = 220;
-            // 
-            // memoMetin
-            // 
-            memoMetin.Name = "memoMetin";
-            // 
-            // colCevap
-            // 
-            colCevap.Caption = "Verilen cevap";
-            colCevap.ColumnEdit = memoMetin;
-            colCevap.FieldName = "CevapMetni";
-            colCevap.Name = "colCevap";
-            colCevap.Visible = true;
-            colCevap.VisibleIndex = 1;
-            colCevap.Width = 120;
-            // 
-            // colDogru
-            // 
-            colDogru.Caption = "Doğru cevap";
-            colDogru.ColumnEdit = memoMetin;
-            colDogru.FieldName = "DogruCevap";
-            colDogru.Name = "colDogru";
-            colDogru.Visible = true;
-            colDogru.VisibleIndex = 2;
-            colDogru.Width = 120;
-            // 
-            // colAlinan
-            // 
-            colAlinan.Caption = "Puan";
-            colAlinan.AppearanceHeader.Options.UseTextOptions = true;
-            colAlinan.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
-            colAlinan.DisplayFormat.FormatString = "0.#";
-            colAlinan.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            colAlinan.FieldName = "AlinanPuan";
-            colAlinan.Name = "colAlinan";
-            colAlinan.Visible = true;
-            colAlinan.VisibleIndex = 3;
-            colAlinan.Width = 55;
+            colNot.Caption = "Not";
+            colNot.AppearanceHeader.Options.UseTextOptions = true;
+            colNot.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            colNot.FieldName = "Not";
+            colNot.Name = "colNot";
+            colNot.Visible = true;
+            colNot.VisibleIndex = 3;
+            colNot.Width = 80;
             // 
             // grafik
             // 
-            grafik.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
+            grafik.BorderOptions.Color = System.Drawing.Color.FromArgb(221, 227, 239);
+            grafik.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.True;
             grafik.Dock = System.Windows.Forms.DockStyle.Fill;
             grafik.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
             grafik.Location = new System.Drawing.Point(0, 0);
             grafik.Name = "grafik";
-            grafik.Size = new System.Drawing.Size(350, 576);
+            grafik.Padding.Bottom = 8;
+            grafik.Padding.Left = 14;
+            grafik.Padding.Right = 14;
+            grafik.Padding.Top = 12;
+            grafik.Size = new System.Drawing.Size(540, 396);
             grafik.TabIndex = 0;
+            // 
+            // kagit
+            // 
+            kagit.Dock = System.Windows.Forms.DockStyle.Fill;
+            kagit.Location = new System.Drawing.Point(0, 0);
+            kagit.Name = "kagit";
+            kagit.Size = new System.Drawing.Size(442, 642);
+            kagit.TabIndex = 0;
+            kagit.AutoScroll = true;
             // 
             // SonuclarSayfasi
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             Controls.Add(bolmeDikey);
-            Controls.Add(pnlAraclar);
+            Controls.Add(pnlUst);
             Name = "SonuclarSayfasi";
-            Size = new System.Drawing.Size(920, 624);
-            ((System.ComponentModel.ISupportInitialize)pnlAraclar).EndInit();
-            pnlAraclar.ResumeLayout(false);
-            pnlAraclar.PerformLayout();
+            Size = new System.Drawing.Size(992, 714);
+            ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
+            pnlUst.ResumeLayout(false);
+            pnlUst.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)bolmeDikey.Panel1).EndInit();
             bolmeDikey.Panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)bolmeDikey.Panel2).EndInit();
@@ -281,34 +229,27 @@ namespace SoruBankasi.Arayuz.Sayfalar
             bolmeYatay.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)gridSonuclar).EndInit();
             ((System.ComponentModel.ISupportInitialize)viewSonuclar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridCevaplar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)viewCevaplar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)memoMetin).EndInit();
             ((System.ComponentModel.ISupportInitialize)grafik).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kagit).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraEditors.PanelControl pnlAraclar;
+        private DevExpress.XtraEditors.PanelControl pnlUst;
+        private DevExpress.XtraEditors.LabelControl lblBaslik;
+        private DevExpress.XtraEditors.LabelControl lblAciklama;
         private DevExpress.XtraEditors.SimpleButton btnSil;
-        private DevExpress.XtraEditors.LabelControl lblSayi;
         private DevExpress.XtraEditors.SplitContainerControl bolmeDikey;
         private DevExpress.XtraEditors.SplitContainerControl bolmeYatay;
         private DevExpress.XtraGrid.GridControl gridSonuclar;
         private DevExpress.XtraGrid.Views.Grid.GridView viewSonuclar;
         private DevExpress.XtraGrid.Columns.GridColumn colOgrenci;
         private DevExpress.XtraGrid.Columns.GridColumn colSinav;
-        private DevExpress.XtraGrid.Columns.GridColumn colNot;
         private DevExpress.XtraGrid.Columns.GridColumn colTarih;
-        private DevExpress.XtraGrid.GridControl gridCevaplar;
-        private DevExpress.XtraGrid.Views.Grid.GridView viewCevaplar;
-        private DevExpress.XtraGrid.Columns.GridColumn colSoru;
-        private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit memoMetin;
-        private DevExpress.XtraGrid.Columns.GridColumn colCevap;
-        private DevExpress.XtraGrid.Columns.GridColumn colDogru;
-        private DevExpress.XtraGrid.Columns.GridColumn colAlinan;
+        private DevExpress.XtraGrid.Columns.GridColumn colNot;
         private DevExpress.XtraCharts.ChartControl grafik;
+        private DevExpress.XtraEditors.HtmlContentControl kagit;
     }
 }

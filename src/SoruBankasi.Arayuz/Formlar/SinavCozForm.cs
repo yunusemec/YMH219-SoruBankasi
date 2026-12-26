@@ -1,15 +1,17 @@
+using DevExpress.Utils.Html;
 using DevExpress.XtraEditors;
-using DevExpress.XtraEditors.Controls;
+using SoruBankasi.Arayuz.Gorunumler;
 using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Formlar;
 
-/// <summary>Sınavı soru soru çözdürür. Süre dolunca ya da "Sınavı bitir" denince puanlar.</summary>
+/// <summary>
+/// Sınavı soru soru çözdürür. Şık, sorunun altından ya da yandaki cevap kağıdından işaretlenir.
+/// Süre dolunca ya da "Sınavı bitir" denince cevaplar puanlanır.
+/// </summary>
 public partial class SinavCozForm : XtraForm
 {
-    private const int SecenekYuksekligi = 38;
-
     private readonly UygulamaServisleri _servisler;
     private readonly Sinav _sinav;
     private readonly string _ogrenciAdi;
@@ -27,16 +29,17 @@ public partial class SinavCozForm : XtraForm
         _sorular = sinav.Sorular.OrderBy(s => s.Sira).Select(s => s.Soru!).ToList();
         _bitis = DateTime.Now.AddMinutes(sinav.SureDakika);
 
-        Text = $"{sinav.Baslik} - {ogrenciAdi}";
         lblBaslik.Text = sinav.Baslik;
-        prgCevaplanan.Properties.Maximum = _sorular.Count;
-        btnGeri.ImageOptions.SvgImage = Simge.Al("geri");
-        btnIleri.ImageOptions.SvgImage = Simge.Al("ileri");
-        btnIleri.ImageOptions.Location = ImageLocation.MiddleRight;
-        btnBitir.ImageOptions.SvgImage = Simge.Al("kaydet");
+        lblOgrenci.Text = ogrenciAdi;
+        Tema.Dugme(btnGeri, "geri");
+        Tema.AnaDugme(btnIleri, "ileri");
+        btnIleri.ImageOptions.ImageToTextAlignment = ImageAlignToText.RightCenter;
+        Tema.Dugme(btnBitir, "kaydet");
+        Sablon.Yukle(soruKagidi.HtmlTemplate, "sinav-sorusu");
+        Sablon.Yukle(cevapKagidi.HtmlTemplate, "cevap-kagidi");
 
         SureyiYaz();
-        SoruyuGoster(0);
+        SoruyaGec(0);
         zamanlayici.Start();
     }
 
@@ -47,62 +50,88 @@ public partial class SinavCozForm : XtraForm
 
     private Soru Soru => _sorular[_sira];
 
-    private void SoruyuGoster(int sira)
+    private bool YaziliMi => Soru is BoslukDoldurmaSoru;
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        Pencere.EkranaSigdir(this);
+        KagidiSigdir(); // kağıdın boyu ancak form ekrana gelirken ölçülebilir
+    }
+
+    private void SoruyaGec(int sira)
     {
         _sira = sira;
-        string? oncekiCevap = _cevaplar.GetValueOrDefault(Soru.Id);
-
-        lblSoruNo.Text = $"Soru {sira + 1} / {_sorular.Count}  ·  {Soru.TurAdi}  ·  {Soru.Puan} puan";
-        txtSoru.Text = Soru.Metin;
         btnGeri.Enabled = sira > 0;
         btnIleri.Enabled = sira < _sorular.Count - 1;
 
-        string[] secenekler = SecenekleriBul(Soru);
-        rgSecenekler.Visible = secenekler.Length > 0;
-        txtCevap.Visible = secenekler.Length == 0;
+        pnlCevap.Visible = YaziliMi;
+        txtCevap.Text = YaziliMi ? _cevaplar.GetValueOrDefault(Soru.Id) : "";
+        KagitlariCiz();
 
-        rgSecenekler.EditValue = null; // önceki sorunun işareti yeni soruya geçmesin
-        rgSecenekler.Properties.Items.Clear();
-        foreach (string secenek in secenekler)
-            rgSecenekler.Properties.Items.Add(new RadioGroupItem(secenek, secenek));
-        rgSecenekler.Height = LogicalToDeviceUnits(SecenekYuksekligi * secenekler.Length);
-        rgSecenekler.EditValue = oncekiCevap;
-
-        txtCevap.Text = secenekler.Length == 0 ? oncekiCevap : "";
-
-        // Tıklamadan yazmaya ya da ok tuşlarıyla seçmeye başlanabilsin
-        BaseEdit cevapAlani = secenekler.Length > 0 ? rgSecenekler : txtCevap;
-        cevapAlani.Focus();
+        if (YaziliMi) txtCevap.Focus(); // tıklamadan yazmaya başlanabilsin
+        else soruKagidi.Focus();
     }
 
-    /// <summary>İşaretlenecek seçenekler. Boşsa cevap yazıyla verilir.</summary>
-    private static string[] SecenekleriBul(Soru soru) => soru switch
+    private void KagitlariCiz()
     {
-        CoktanSecmeliSoru coktan => coktan.Secenekler.OrderBy(s => s.Sira).Select(s => s.ToString()).ToArray(),
-        DogruYanlisSoru => new[] { DogruYanlisSoru.Dogru, DogruYanlisSoru.Yanlis },
-        _ => Array.Empty<string>()
-    };
-
-    private void CevapVer(string? cevap)
-    {
-        if (string.IsNullOrWhiteSpace(cevap)) _cevaplar.Remove(Soru.Id);
-        else _cevaplar[Soru.Id] = cevap;
-        prgCevaplanan.EditValue = _cevaplar.Count;
+        soruKagidi.DataContext = new SoruKarti(Soru, _cevaplar.GetValueOrDefault(Soru.Id), _sira + 1);
+        cevapKagidi.DataContext = new CevapKagidi(_sorular, _cevaplar, _sira);
+        KagidiSigdir();
     }
 
-    private void rgSecenekler_SelectedIndexChanged(object sender, EventArgs e)
+    /// <summary>Soru kağıdını içindeki yazı kadar uzatır; cevap kutusu hemen altında kalır.</summary>
+    private void KagidiSigdir() => soruKagidi.Height = soruKagidi.GetContentSize().Height;
+
+    private void CevapVer(int soruId, string cevap)
     {
-        if (rgSecenekler.SelectedIndex >= 0) CevapVer(rgSecenekler.EditValue as string);
+        if (string.IsNullOrWhiteSpace(cevap)) _cevaplar.Remove(soruId);
+        else _cevaplar[soruId] = cevap;
+    }
+
+    /// <summary>Şıkkı işaretler; işaretli şıkka yeniden basılırsa işareti siler.</summary>
+    private void Isaretle(KartSecenegi secenek)
+    {
+        CevapVer(secenek.SoruId, secenek.Isaretli ? "" : secenek.Cevap);
+        SoruyaGec(_sorular.FindIndex(soru => soru.Id == secenek.SoruId));
+    }
+
+    /// <summary>Soru kağıdı ile cevap kağıdının ortak tıklama olayı.</summary>
+    private void kagit_ElementMouseClick(object sender, DxHtmlElementMouseEventArgs e)
+    {
+        if (e.SourceItem is KartSecenegi secenek) Isaretle(secenek);
+        else if (e.SourceItem is CevapSatiri satir) SoruyaGec(satir.No - 1);
+    }
+
+    /// <summary>Klavye: A, B, C... (doğru yanlışta D ve Y) şıkkı işaretler, sağ ve sol ok soru değiştirir.</summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys tus)
+    {
+        // Yazılı soruda harfler cevap kutusuna aittir; kutuda yazı varsa oklar da imleci gezdirir
+        bool okMu = tus is Keys.Left or Keys.Right;
+        if (YaziliMi && (!okMu || txtCevap.Text != "")) return base.ProcessCmdKey(ref msg, tus);
+
+        KartSecenegi? secenek = KartSecenegi.Olustur(Soru, _cevaplar.GetValueOrDefault(Soru.Id))
+            .FirstOrDefault(s => s.Harf == tus.ToString());
+
+        if (secenek is not null) Isaretle(secenek);
+        else if (tus == Keys.Right && btnIleri.Enabled) SoruyaGec(_sira + 1);
+        else if (tus == Keys.Left && btnGeri.Enabled) SoruyaGec(_sira - 1);
+        else return base.ProcessCmdKey(ref msg, tus);
+        return true;
     }
 
     private void txtCevap_EditValueChanged(object sender, EventArgs e)
     {
-        if (SecenekleriBul(Soru).Length == 0) CevapVer(txtCevap.Text); // seçeneği olmayan soruda cevap yazılır
+        if (!YaziliMi) return;
+        CevapVer(Soru.Id, txtCevap.Text);
+        cevapKagidi.DataContext = new CevapKagidi(_sorular, _cevaplar, _sira);
     }
 
-    private void btnGeri_Click(object sender, EventArgs e) => SoruyuGoster(_sira - 1);
+    private void pnlOrta_SizeChanged(object sender, EventArgs e) => KagidiSigdir();
 
-    private void btnIleri_Click(object sender, EventArgs e) => SoruyuGoster(_sira + 1);
+    private void btnGeri_Click(object sender, EventArgs e) => SoruyaGec(_sira - 1);
+
+    private void btnIleri_Click(object sender, EventArgs e) => SoruyaGec(_sira + 1);
 
     private void btnBitir_Click(object sender, EventArgs e)
     {
@@ -124,7 +153,9 @@ public partial class SinavCozForm : XtraForm
     {
         TimeSpan kalan = _bitis - DateTime.Now;
         if (kalan < TimeSpan.Zero) kalan = TimeSpan.Zero;
+
         lblKalan.Text = $"{(int)kalan.TotalMinutes:00}:{kalan.Seconds:00}";
+        lblKalan.Appearance.ForeColor = kalan.TotalMinutes < 1 ? Tema.Kirmizi.Yazi : Tema.Murekkep; // son dakikada kırmızı
     }
 
     private void Bitir()
@@ -139,7 +170,9 @@ public partial class SinavCozForm : XtraForm
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         base.OnFormClosing(e);
-        if (Sonuc is null && !Mesaj.Onayla("Sınavdan çıkılsın mı? Verilen cevaplar kaydedilmez."))
-            e.Cancel = true;
+        if (Sonuc is not null) return;
+
+        bool cikilsin = Mesaj.Onayla("Sınavdan çıkılsın mı? Verilen cevaplar kaydedilmez.");
+        e.Cancel = !cikilsin && Sonuc is null; // soru ekrandayken süre dolduysa sınav bitmiştir, form kapanır
     }
 }

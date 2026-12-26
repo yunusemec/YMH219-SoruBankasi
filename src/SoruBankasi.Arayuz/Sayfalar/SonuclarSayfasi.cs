@@ -1,29 +1,23 @@
 using DevExpress.Utils;
 using DevExpress.XtraCharts;
 using DevExpress.XtraGrid.Views.Base;
-using DevExpress.XtraGrid.Views.Grid;
+using SoruBankasi.Arayuz.Gorunumler;
 using SoruBankasi.Arayuz.Yardimcilar;
 using SoruBankasi.Is.Servisler;
 using SoruBankasi.Is.Varliklar;
 
 namespace SoruBankasi.Arayuz.Sayfalar;
 
-/// <summary>Sınav sonuçları, seçili öğrencinin cevapları ve konulara göre başarı grafiği.</summary>
+/// <summary>Sınav sonuçları, konulara göre başarı grafiği ve seçili öğrencinin okunmuş kağıdı.</summary>
 public partial class SonuclarSayfasi : SayfaTabani
 {
-    private static readonly Color Yazi = Color.FromArgb(25, 25, 25);
-    private static readonly Color CubukRengi = Color.FromArgb(37, 125, 224);
-    private static readonly Color TamPuanRengi = Color.FromArgb(214, 240, 220);
-    private static readonly Color YarimPuanRengi = Color.FromArgb(255, 238, 196);
-    private static readonly Color SifirPuanRengi = Color.FromArgb(250, 218, 218);
-
     public SonuclarSayfasi(UygulamaServisleri servisler) : base(servisler)
     {
         InitializeComponent();
-        btnSil.ImageOptions.SvgImage = Simge.Al("sil");
+        Tema.Dugme(btnSil, "sil");
+        Tema.Tablo(viewSonuclar);
+        Sablon.Yukle(kagit.HtmlTemplate, "sonuc-kagidi");
     }
-
-    public override string Baslik => "Sonuçlar";
 
     private SinavSonucu? SeciliSonuc => viewSonuclar.GetFocusedRow() as SinavSonucu;
 
@@ -32,61 +26,64 @@ public partial class SonuclarSayfasi : SayfaTabani
         List<SinavSonucu> sonuclar = Servisler.Sinav.SonuclariListele();
 
         gridSonuclar.DataSource = sonuclar;
-        lblSayi.Text = sonuclar.Count == 0
+        lblAciklama.Text = sonuclar.Count == 0
             ? "Henüz sonuç yok. Sınavlar sayfasından bir sınav çözün."
             : $"{sonuclar.Count} sonuç, not ortalaması {sonuclar.Average(s => s.Not):0.#}";
-        CevaplariGoster();
+        KagidiGoster();
         GrafigiCiz(SinavServisi.KonuBasarilari(sonuclar));
     }
 
-    private void CevaplariGoster() => gridCevaplar.DataSource = SeciliSonuc?.Cevaplar;
+    /// <summary>Yeni bitirilen sınavın kağıdını açar.</summary>
+    public void SonucuSec(int sonucId)
+        => viewSonuclar.FocusedRowHandle = viewSonuclar.LocateByValue(nameof(SinavSonucu.Id), sonucId);
 
-    private void viewSonuclar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => CevaplariGoster();
-
-    /// <summary>Puan hücresini tam, yarım ve sıfır puana göre boyar.</summary>
-    private void viewCevaplar_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    private void KagidiGoster()
     {
-        if (e.Column != colAlinan || viewCevaplar.GetRow(e.RowHandle) is not VerilenCevap cevap) return;
-
-        e.Appearance.ForeColor = Yazi;
-        if (cevap.AlinanPuan == 0) e.Appearance.BackColor = SifirPuanRengi;
-        else e.Appearance.BackColor = cevap.AlinanPuan < cevap.TamPuan ? YarimPuanRengi : TamPuanRengi;
+        kagit.Visible = SeciliSonuc is not null;
+        if (SeciliSonuc is SinavSonucu sonuc) kagit.DataContext = new SonucKagidi(sonuc);
     }
 
-    /// <summary>Yatay çubuk grafik; en çok zorlanılan konu en üstte.</summary>
+    private void viewSonuclar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => KagidiGoster();
+
+    private void viewSonuclar_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)
+    {
+        if (e.Column == colNot && e.CellValue is double not) Etiket.Ciz(e, $"{not:0.#}", Tema.NotRengi(not));
+    }
+
+    /// <summary>Yatay çubuk grafik. En çok zorlanılan konu en üsttedir, çubuğun rengi başarıya göre değişir.</summary>
     private void GrafigiCiz(List<KonuBasarisi> basarilar)
     {
         grafik.Series.Clear();
         grafik.Titles.Clear();
+        grafik.Visible = basarilar.Count > 0;
         if (basarilar.Count == 0) return;
 
         grafik.Titles.Add(new ChartTitle
         {
             Text = "Konulara göre başarı yüzdesi ", // sondaki boşluk son harfin kırpılmasını önler
-            DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 10.5F, DevExpress.Drawing.DXFontStyle.Bold),
-            TextColor = Yazi,
+            DXFont = new DevExpress.Drawing.DXFont("Bahnschrift SemiBold", 13F),
+            TextColor = Tema.Kursun,
             Alignment = StringAlignment.Near
         });
 
         var seri = new Series("Başarı", ViewType.Bar)
         {
-            DataSource = basarilar,
-            ArgumentDataMember = nameof(KonuBasarisi.Konu),
             LabelsVisibility = DefaultBoolean.True,
             CrosshairLabelPattern = "{A}: %{V:0.#}"
         };
-        seri.ValueDataMembers.AddRange(nameof(KonuBasarisi.Yuzde));
+        foreach (KonuBasarisi basari in basarilar)
+            seri.Points.Add(new SeriesPoint(basari.Konu, basari.Yuzde) { Color = Tema.NotRengi(basari.Yuzde).Dolgu });
 
         var gorunum = (SideBySideBarSeriesView)seri.View;
-        gorunum.Color = CubukRengi;
         gorunum.FillStyle.FillMode = FillMode.Solid;
         gorunum.Border.Visibility = DefaultBoolean.False;
-        gorunum.BarWidth = 0.5;
+        gorunum.BarWidth = 0.55;
 
         var etiket = (SideBySideBarSeriesLabel)seri.Label;
         etiket.Position = BarSeriesLabelPosition.Top;
         etiket.TextPattern = "{V:0}";
-        etiket.TextColor = Yazi;
+        etiket.TextColor = Tema.Kursun;
+        etiket.DXFont = new DevExpress.Drawing.DXFont("Bahnschrift SemiBold", 10.5F);
         etiket.BackColor = Color.Transparent;
         etiket.Border.Visibility = DefaultBoolean.False;
         etiket.LineVisibility = DefaultBoolean.False;
@@ -98,12 +95,15 @@ public partial class SonuclarSayfasi : SayfaTabani
         diyagram.Rotated = true;
         diyagram.AxisX.Reverse = true;
         diyagram.AxisX.Visibility = DefaultBoolean.True;
-        diyagram.AxisX.Label.MaxWidth = 150;
-        diyagram.AxisX.Label.TextColor = Yazi;
+        diyagram.AxisX.Label.MaxWidth = 190;
+        diyagram.AxisX.Label.TextColor = Tema.Kursun;
         diyagram.AxisX.Label.ResolveOverlappingOptions.AllowHide = false;
         diyagram.AxisX.Tickmarks.Visible = false;
         diyagram.AxisX.Tickmarks.MinorVisible = false;
-        diyagram.AxisY.WholeRange.SetMinMaxValues(0, 100);
+        diyagram.AxisX.Color = Tema.Cizgi;
+        diyagram.AxisX.Label.DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 9.5F);
+        diyagram.AxisY.WholeRange.SetMinMaxValues(0, 108); // çubuğun ucundaki sayıya yer kalsın
+        diyagram.AxisY.WholeRange.SideMarginsValue = 0;
         diyagram.AxisY.Visibility = DefaultBoolean.False;
         diyagram.AxisY.GridLines.Visible = false;
         diyagram.DefaultPane.BorderVisible = false;
