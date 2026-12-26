@@ -8,6 +8,10 @@ namespace SoruBankasi.Arayuz.Sayfalar;
 /// <summary>Açılış sayfası: bankadaki soruların haritası, hazır sınavlar ve son sonuçlar.</summary>
 public partial class AnaSayfa : SayfaTabani
 {
+    private const int DarGenislik = 930; // harita ile sağdaki kartların yan yana sığdığı en küçük genişlik
+
+    private AnaSayfaGorunumu? _gorunum;
+
     public AnaSayfa(UygulamaServisleri servisler) : base(servisler)
     {
         InitializeComponent();
@@ -21,13 +25,22 @@ public partial class AnaSayfa : SayfaTabani
     public event EventHandler<int>? SinavTiklandi;
     public event EventHandler<int>? SonucTiklandi;
 
+    private bool DarMi => ozet.Width < LogicalToDeviceUnits(DarGenislik);
+
     public override void Yenile()
     {
-        var gorunum = new AnaSayfaGorunumu(Servisler.Soru.Listele(), Servisler.Ders.KonulariListele(),
-            Servisler.Sinav.Listele(), Servisler.Sinav.SonuclariListele());
+        _gorunum = new AnaSayfaGorunumu(Servisler.Soru.Listele(), Servisler.Ders.KonulariListele(),
+            Servisler.Sinav.Listele(), Servisler.Sinav.SonuclariListele(), DarMi);
 
-        lblAciklama.Text = gorunum.Ozet;
-        ozet.DataContext = gorunum;
+        lblAciklama.Text = _gorunum.Ozet;
+        ozet.DataContext = _gorunum;
+    }
+
+    private void ozet_SizeChanged(object sender, EventArgs e)
+    {
+        if (_gorunum is null || _gorunum.DarMi == DarMi) return;
+        _gorunum.DarMi = DarMi;
+        ozet.RefreshDataContext();
     }
 
     private void btnYeniSoru_Click(object sender, EventArgs e)

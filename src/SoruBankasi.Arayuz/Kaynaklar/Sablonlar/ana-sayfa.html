@@ -28,7 +28,7 @@
     <div class="etiket" dx-class="{NotRengi}">${Not}</div>
   </div>
 </template>
-<div class="ana-sayfa">
+<div dx-class="{DarMi: ana-sayfa-dar, ana-sayfa}">
   <div class="kagit harita">
     <div class="baslik">Soru haritası</div>
     <div class="aciklama">Her yuvarlak bir soru. Üstüne gelince soruyu gösterir, tıklayınca açar.</div>
@@ -41,7 +41,7 @@
     </div>
     <dx-collection class="harita-satirlari" id="harita" Items="${Harita}" ItemTemplate="konu"></dx-collection>
   </div>
-  <div class="yan-sutun">
+  <div dx-class="{DarMi: yan-sutun-dar, yan-sutun}">
     <div class="kagit yan-kagit">
       <div class="baslik yan-baslik">Hazır sınavlar</div>
       <dx-collection class="liste" id="sinavlar" Items="${Sinavlar}" ItemTemplate="sinav"></dx-collection>

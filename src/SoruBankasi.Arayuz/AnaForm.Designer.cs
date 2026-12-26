@@ -140,6 +140,7 @@ namespace SoruBankasi.Arayuz
             Name = "AnaForm";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "Soru Bankası";
+            SizeChanged += AnaForm_SizeChanged;
             ((System.ComponentModel.ISupportInitialize)pnlSol).EndInit();
             pnlSol.ResumeLayout(false);
             pnlSol.PerformLayout();

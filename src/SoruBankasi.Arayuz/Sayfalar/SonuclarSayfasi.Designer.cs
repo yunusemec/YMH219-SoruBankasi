@@ -96,6 +96,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // bolmeDikey
             // 
             bolmeDikey.Dock = System.Windows.Forms.DockStyle.Fill;
+            bolmeDikey.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.None;
             bolmeDikey.Location = new System.Drawing.Point(0, 72);
             bolmeDikey.Name = "bolmeDikey";
             bolmeDikey.Panel1.Controls.Add(bolmeYatay);
@@ -107,6 +108,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // bolmeYatay
             // 
             bolmeYatay.Dock = System.Windows.Forms.DockStyle.Fill;
+            bolmeYatay.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.None;
             bolmeYatay.Horizontal = false;
             bolmeYatay.Location = new System.Drawing.Point(0, 0);
             bolmeYatay.Name = "bolmeYatay";

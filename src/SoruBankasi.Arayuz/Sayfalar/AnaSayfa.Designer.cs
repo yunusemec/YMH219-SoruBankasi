@@ -90,6 +90,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             ozet.TabIndex = 1;
             ozet.AutoScroll = true;
             ozet.ElementMouseClick += ozet_ElementMouseClick;
+            ozet.SizeChanged += ozet_SizeChanged;
             // 
             // AnaSayfa
             // 

@@ -94,6 +94,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // bolme
             // 
             bolme.Dock = System.Windows.Forms.DockStyle.Fill;
+            bolme.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.None;
             bolme.Location = new System.Drawing.Point(0, 72);
             bolme.Name = "bolme";
             bolme.Panel1.Controls.Add(gridDersler);
@@ -129,16 +130,16 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // 
             btnDersAdi.Location = new System.Drawing.Point(130, 0);
             btnDersAdi.Name = "btnDersAdi";
-            btnDersAdi.Size = new System.Drawing.Size(145, 38);
+            btnDersAdi.Size = new System.Drawing.Size(142, 38);
             btnDersAdi.TabIndex = 1;
             btnDersAdi.Text = "Adını değiştir";
             btnDersAdi.Click += btnDersAdi_Click;
             // 
             // btnDersSil
             // 
-            btnDersSil.Location = new System.Drawing.Point(283, 0);
+            btnDersSil.Location = new System.Drawing.Point(280, 0);
             btnDersSil.Name = "btnDersSil";
-            btnDersSil.Size = new System.Drawing.Size(85, 38);
+            btnDersSil.Size = new System.Drawing.Size(80, 38);
             btnDersSil.TabIndex = 2;
             btnDersSil.Text = "Sil";
             btnDersSil.Click += btnDersSil_Click;
@@ -211,16 +212,16 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // 
             btnKonuAdi.Location = new System.Drawing.Point(130, 0);
             btnKonuAdi.Name = "btnKonuAdi";
-            btnKonuAdi.Size = new System.Drawing.Size(145, 38);
+            btnKonuAdi.Size = new System.Drawing.Size(142, 38);
             btnKonuAdi.TabIndex = 1;
             btnKonuAdi.Text = "Adını değiştir";
             btnKonuAdi.Click += btnKonuAdi_Click;
             // 
             // btnKonuSil
             // 
-            btnKonuSil.Location = new System.Drawing.Point(283, 0);
+            btnKonuSil.Location = new System.Drawing.Point(280, 0);
             btnKonuSil.Name = "btnKonuSil";
-            btnKonuSil.Size = new System.Drawing.Size(85, 38);
+            btnKonuSil.Size = new System.Drawing.Size(80, 38);
             btnKonuSil.TabIndex = 2;
             btnKonuSil.Text = "Sil";
             btnKonuSil.Click += btnKonuSil_Click;

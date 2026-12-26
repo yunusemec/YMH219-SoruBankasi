@@ -164,6 +164,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // bolme
             // 
             bolme.Dock = System.Windows.Forms.DockStyle.Fill;
+            bolme.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.None;
             bolme.Location = new System.Drawing.Point(0, 116);
             bolme.Name = "bolme";
             bolme.Panel1.Controls.Add(gridSorular);

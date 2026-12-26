@@ -32,6 +32,7 @@
 
 /* Ana sayfa */
 .ana-sayfa { display: flex; flex-direction: row; align-items: flex-start; }
+.ana-sayfa-dar { display: flex; flex-direction: column; }
 .harita { flex-grow: 1; }
 .harita-basligi { display: flex; flex-direction: row; align-items: center; margin-top: 14px; padding: 0px 10px 8px 10px; border-bottom: 2px solid #232838; font: 9.5pt 'Segoe UI'; color: #5c647a; }
 .harita-basligi .harita-konusu { width: 206px; margin-left: 0px; font: 9.5pt 'Segoe UI'; color: #5c647a; }
@@ -43,7 +44,7 @@
 .isaret { width: 12px; height: 5px; background-color: #232838; flex-shrink: 0; }
 .harita-konusu { width: 180px; margin-left: 14px; font: 10.5pt 'Segoe UI Semibold'; color: #232838; flex-shrink: 0; }
 .harita-kolay { width: 108px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
-.harita-orta { width: 158px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-grow: 1; }
+.harita-orta { width: 144px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-grow: 1; }
 .harita-zor { width: 84px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
 .nokta { width: 16px; height: 16px; border-radius: 8px; margin: 2px 4px; cursor: pointer; }
 .yesil { background-color: #2e9e66; }
@@ -51,7 +52,8 @@
 .kirmizi { background-color: #d04545; }
 .nokta:hover { background-color: #232838; }
 .harita-sayisi { width: 34px; font: 12pt 'Bahnschrift SemiBold'; color: #1b3ab0; text-align: right; flex-shrink: 0; }
-.yan-sutun { width: 300px; margin-left: 18px; display: flex; flex-direction: column; flex-shrink: 0; }
+.yan-sutun { width: 284px; margin-left: 18px; display: flex; flex-direction: column; flex-shrink: 0; }
+.yan-sutun-dar { margin-top: 18px; display: flex; flex-direction: column; }
 .yan-kagit { padding: 22px 14px 14px 14px; }
 .yan-baslik { margin-left: 10px; }
 .yan-bosluk { height: 18px; }

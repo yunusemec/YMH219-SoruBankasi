@@ -119,13 +119,14 @@ namespace SoruBankasi.Arayuz.Sayfalar
             // bolme
             // 
             bolme.Dock = System.Windows.Forms.DockStyle.Fill;
+            bolme.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.None;
             bolme.Location = new System.Drawing.Point(0, 72);
             bolme.Name = "bolme";
             bolme.Panel1.Controls.Add(gridSinavlar);
             bolme.Panel2.Controls.Add(kagit);
             bolme.Panel2.Controls.Add(pnlIslem);
             bolme.Size = new System.Drawing.Size(992, 642);
-            bolme.SplitterPosition = 470;
+            bolme.SplitterPosition = 404;
             bolme.TabIndex = 1;
             // 
             // gridSinavlar
@@ -135,7 +136,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             gridSinavlar.MainView = viewSinavlar;
             gridSinavlar.Name = "gridSinavlar";
             gridSinavlar.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { memoMetin });
-            gridSinavlar.Size = new System.Drawing.Size(470, 642);
+            gridSinavlar.Size = new System.Drawing.Size(404, 642);
             gridSinavlar.TabIndex = 0;
             gridSinavlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewSinavlar });
             // 
@@ -161,7 +162,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             colBaslik.Name = "colBaslik";
             colBaslik.Visible = true;
             colBaslik.VisibleIndex = 0;
-            colBaslik.Width = 230;
+            colBaslik.Width = 190;
             // 
             // memoMetin
             // 
@@ -178,7 +179,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             colSoruSayisi.Name = "colSoruSayisi";
             colSoruSayisi.Visible = true;
             colSoruSayisi.VisibleIndex = 1;
-            colSoruSayisi.Width = 62;
+            colSoruSayisi.Width = 58;
             // 
             // colSure
             // 
@@ -200,7 +201,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             colCozen.Name = "colCozen";
             colCozen.Visible = true;
             colCozen.VisibleIndex = 3;
-            colCozen.Width = 74;
+            colCozen.Width = 66;
             // 
             // pnlIslem
             // 
@@ -211,7 +212,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             pnlIslem.Dock = System.Windows.Forms.DockStyle.Top;
             pnlIslem.Location = new System.Drawing.Point(0, 0);
             pnlIslem.Name = "pnlIslem";
-            pnlIslem.Size = new System.Drawing.Size(510, 50);
+            pnlIslem.Size = new System.Drawing.Size(576, 50);
             pnlIslem.TabIndex = 0;
             // 
             // btnCoz
@@ -246,7 +247,7 @@ namespace SoruBankasi.Arayuz.Sayfalar
             kagit.Dock = System.Windows.Forms.DockStyle.Fill;
             kagit.Location = new System.Drawing.Point(0, 50);
             kagit.Name = "kagit";
-            kagit.Size = new System.Drawing.Size(510, 592);
+            kagit.Size = new System.Drawing.Size(576, 592);
             kagit.TabIndex = 1;
             kagit.AutoScroll = true;
             // 

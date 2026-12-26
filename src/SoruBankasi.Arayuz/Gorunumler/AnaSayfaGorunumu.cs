@@ -34,8 +34,9 @@ public class AnaSayfaGorunumu
 {
     private const int EnCokSatir = 4; // sağdaki kartlarda listelenen kayıt sayısı
 
-    public AnaSayfaGorunumu(List<Soru> sorular, List<Konu> konular, List<Sinav> sinavlar, List<SinavSonucu> sonuclar)
+    public AnaSayfaGorunumu(List<Soru> sorular, List<Konu> konular, List<Sinav> sinavlar, List<SinavSonucu> sonuclar, bool darMi)
     {
+        DarMi = darMi;
         Ozet = $"{sorular.Count} soru, {konular.Count} konu, {sinavlar.Count} sınav";
         KolaySayisi = sorular.Count(soru => soru.Zorluk == Zorluk.Kolay);
         OrtaSayisi = sorular.Count(soru => soru.Zorluk == Zorluk.Orta);
@@ -49,6 +50,9 @@ public class AnaSayfaGorunumu
                 Tema.NotRengi(sonuc.Not).Sinif))
             .ToList();
     }
+
+    /// <summary>Dar ekranda sağdaki kartlar haritanın altına geçer.</summary>
+    public bool DarMi { get; set; }
 
     public string Ozet { get; }
     public int KolaySayisi { get; }

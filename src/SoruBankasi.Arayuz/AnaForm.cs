@@ -9,7 +9,10 @@ namespace SoruBankasi.Arayuz;
 /// <summary>Solda menü, sağda seçilen sayfa.</summary>
 public partial class AnaForm : XtraForm
 {
+    private const int DarGenislik = 1150; // pencere bundan darsa menüde yalnızca simgeler kalır
+
     private readonly Dictionary<AccordionControlElement, SayfaTabani> _sayfalar = new();
+    private bool _darMi;
 
     public AnaForm(UygulamaServisleri servisler)
     {
@@ -79,6 +82,17 @@ public partial class AnaForm : XtraForm
         menu.SelectedElement = oge;
     }
 
+    /// <summary>Projeksiyon gibi dar ekranlarda menüyü simgelere küçültür, sayfalara yer açar.</summary>
+    private void AnaForm_SizeChanged(object sender, EventArgs e)
+    {
+        bool dar = Width < LogicalToDeviceUnits(DarGenislik);
+        if (dar == _darMi || WindowState == FormWindowState.Minimized) return;
+
+        _darMi = dar;
+        pnlSol.Width = LogicalToDeviceUnits(dar ? 74 : 236);
+        lblMarka.Text = dar ? "" : Text;
+    }
+
     private void menu_ElementClick(object sender, ElementClickEventArgs e)
     {
         if (_sayfalar.ContainsKey(e.Element)) SayfaAc(e.Element);
@@ -100,7 +114,7 @@ public partial class AnaForm : XtraForm
 
         e.Appearance.ForeColor = secili ? Tema.Murekkep : Color.White;
         e.DrawImage();
-        e.DrawText();
+        if (!_darMi) e.DrawText();
         e.Handled = true;
     }
 }
