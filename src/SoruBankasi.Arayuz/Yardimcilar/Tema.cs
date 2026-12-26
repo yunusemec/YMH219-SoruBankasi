@@ -25,7 +25,6 @@ internal static class Tema
     public static readonly Color Murekkep = Color.FromArgb(27, 58, 176);      // menü, ana düğmeler, işaretli kabarcık
     public static readonly Color MurekkepAcik = Color.FromArgb(48, 82, 205);  // menüde fareyle üstüne gelinen öge
     public static readonly Color Masa = Color.FromArgb(238, 241, 248);        // pencerelerin arka planı
-    public static readonly Color Kagit = Color.White;                         // tablo ve kartlar
     public static readonly Color Kursun = Color.FromArgb(35, 40, 56);         // yazı
     public static readonly Color KursunAcik = Color.FromArgb(92, 100, 122);   // ikincil yazı
     public static readonly Color Cizgi = Color.FromArgb(221, 227, 239);
