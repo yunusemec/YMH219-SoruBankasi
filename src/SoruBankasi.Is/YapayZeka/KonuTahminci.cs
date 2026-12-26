@@ -44,6 +44,7 @@ public class KonuTahminci : IKonuTahminci
         IDataView veri = _ml.Data.LoadFromEnumerable(
             sorular.Select(s => new Ornek { Metin = MetinYardimcisi.KoklereIndir(s.Metin), KonuId = s.KonuId }));
 
+        _motor?.Dispose(); // önceki eğitimden kalan model
         _motor = _ml.Model.CreatePredictionEngine<Ornek, Cikti>(HatOlustur().Fit(veri));
     }
 
